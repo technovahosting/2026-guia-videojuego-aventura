@@ -1,5 +1,9 @@
 # 08 · Mazmorras y jefes
 
+## En pocas palabras
+
+Dibuja la mazmorra como un grafo de salas antes de pintar nada. La llave nunca está detrás de su puerta. Presenta una mecánica sin peligro, practícala, combínala, y recién entonces ponla a prueba. El jefe avisa antes de atacar, queda vulnerable después, y usa la herramienta nueva que ganaste en la mazmorra.
+
 La mazmorra es el corazón del juego: una zona cerrada con enemigos, puzzles, una herramienta nueva y un jefe.
 
 ## 1. Diseñar de afuera hacia adentro: el grafo de salas
@@ -127,6 +131,26 @@ Principios de diseño del jefe:
 - Dejar una **ventana de castigo**: tras embestir queda aturdido y vulnerable.
 - Que el jefe use la **herramienta nueva** de la mazmorra (la lección final del nivel).
 - Al derrotarlo: **recompensa clara** (contenedor de corazón, objeto de historia) y puerta de salida abierta.
+
+## Predice antes de ejecutar
+
+Escribe tu respuesta en [progreso.md](../progreso.md) **antes** de abrir la solución. Luego ejecuta y compara.
+
+**1.** Una sala tiene tres enemigos. Matas dos. ¿Se abre la puerta?
+
+<details><summary>Ver respuesta</summary>
+
+No. Solo se abre cuando `$Enemigos.get_child_count()` llega a 0, es decir, al caer el último.
+
+</details>
+
+**2.** Colocas la llave pequeña detrás de la puerta que abre. ¿Qué problema aparece?
+
+<details><summary>Ver respuesta</summary>
+
+El jugador queda bloqueado para siempre: necesita la llave para llegar a la llave. Es el error de diseño más típico.
+
+</details>
 
 ## Errores comunes
 

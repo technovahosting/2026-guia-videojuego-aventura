@@ -1,5 +1,9 @@
 # 11 · Exportar y publicar
 
+## En pocas palabras
+
+Para exportar, instala primero las plantillas de exportación. Empieza solo por web y escritorio. Prueba siempre la versión exportada, en otra computadora. En itch punto io, sube un zip con index punto html en la raíz. Luego pide a tres personas que lo jueguen sin ayuda, y mira dónde se atascan.
+
 ## 1. Plantillas de exportación
 
 Godot necesita unos archivos adicionales para empaquetar tu juego:

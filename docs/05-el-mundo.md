@@ -1,5 +1,9 @@
 # 05 · El mundo
 
+## En pocas palabras
+
+El mundo se pinta con un TileMapLayer: una cuadrícula de casillas de dieciséis por dieciséis píxeles. Los tiles sólidos llevan colisión. La cámara sigue al jugador, o salta de sala en sala. Cada zona del mundo es su propia escena, y se conecta con las demás mediante áreas de salida.
+
 ## 1. Qué es un TileMap
 
 Un **tileset** es una imagen con muchos cuadritos (pasto, agua, muro...). Un **TileMapLayer** es una cuadrícula
@@ -106,6 +110,26 @@ func _al_entrar(cuerpo: Node2D) -> void:
 
 (`Estado` es el *autoload* que veremos en el capítulo 07. Añade el nodo `Jugador` al grupo `jugador` en el
 panel **Nodo → Grupos**.)
+
+## Predice antes de ejecutar
+
+Escribe tu respuesta en [progreso.md](../progreso.md) **antes** de abrir la solución. Luego ejecuta y compara.
+
+**1.** Pintas un muro, pero olvidas dibujar su rectángulo de colisión en el TileSet. ¿Qué pasa al caminar hacia él?
+
+<details><summary>Ver respuesta</summary>
+
+Lo atraviesas. El dibujo y la colisión son cosas separadas: el tile se ve sólido pero la física no sabe que existe.
+
+</details>
+
+**2.** No pones límites a la `Camera2D` y caminas hasta el borde del mapa. ¿Qué se ve?
+
+<details><summary>Ver respuesta</summary>
+
+El fondo vacío fuera del mapa. Los límites de la cámara (o los que calculas con `get_used_rect()`) lo evitan.
+
+</details>
 
 ## Errores comunes
 

@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía: crea tu videojuego de aventura y acción (Godot 4)</title>
+<meta name="description" content="Guía paso a paso en español para crear un videojuego 2D de aventura y acción con Godot 4. Arte original CC0.">
+<style>
+:root{--fondo:#fbfbfd;--texto:#1d1b2b;--suave:#5b5873;--linea:#dcdbe8;--acento:#3b5bdb;--caja:#f1f2fb;--codigo:#16142a;--codigot:#e8e6ff}
+@media(prefers-color-scheme:dark){:root{--fondo:#15131f;--texto:#ecebf7;--suave:#a9a6c4;--linea:#34314a;--acento:#8fa5ff;--caja:#1f1c30;--codigo:#0c0b16;--codigot:#e8e6ff}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--fondo);color:var(--texto)}
+header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:8px 14px;background:var(--fondo);border-bottom:1px solid var(--linea)}
+header b{flex:1;font-size:15px}button{font:inherit;background:var(--caja);color:var(--texto);border:1px solid var(--linea);border-radius:8px;padding:6px 12px;cursor:pointer}
+nav{position:fixed;top:49px;bottom:0;left:0;width:290px;overflow:auto;padding:12px;border-right:1px solid var(--linea);background:var(--fondo);transition:transform .2s}
+nav a{display:block;padding:7px 10px;border-radius:8px;color:var(--texto);text-decoration:none;font-size:15px}
+nav a:hover{background:var(--caja)}nav a.activo{background:var(--acento);color:#fff}nav a.hecho::after{content:" ✓";color:#2b8a3e}
+main{margin-left:290px;max-width:860px;padding:22px 28px 90px}
+section[hidden]{display:none}h1{font-size:1.9rem;line-height:1.25}h2{margin-top:2rem;border-bottom:1px solid var(--linea);padding-bottom:.2rem}
+a{color:var(--acento)}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow-x:auto;margin:1rem 0}
+th,td{border:1px solid var(--linea);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--caja)}
+pre{background:var(--codigo);color:var(--codigot);padding:14px;border-radius:10px;overflow:auto;font-size:14px;line-height:1.5}
+code{background:var(--caja);padding:1px 5px;border-radius:5px;font-size:.92em}pre code{background:none;padding:0}
+blockquote{margin:1rem 0;padding:.5rem 1rem;border-left:4px solid var(--acento);background:var(--caja);border-radius:0 8px 8px 0}
+details{background:var(--caja);border-radius:8px;padding:8px 12px;margin:.4rem 0 1rem}summary{cursor:pointer;color:var(--acento);font-weight:600}
+.audio{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--caja);border:1px solid var(--linea);padding:10px 14px;border-radius:10px;margin:1rem 0}
+.audio audio{flex:1 1 260px;min-width:220px;height:40px}.audio label{font-size:14px;color:var(--suave)}
+li.tarea{list-style:none;margin-left:-1.4rem}li.tarea input{margin-right:8px;transform:scale(1.2)}
+#menu{display:none}
+@media(max-width:860px){#menu{display:inline-block}nav{transform:translateX(-100%);z-index:4;width:84%}nav.abierto{transform:none}main{margin-left:0;padding:16px 16px 90px}}
+</style></head><body>
+<header><button id="menu" aria-label="Menú">☰ Menú</button><b>Guía de videojuego de aventura · Godot 4</b></header>
+<nav id="nav">
+<a href="#inicio" data-slug="inicio">Inicio</a>
+<a href="#antes-de-empezar" data-slug="antes-de-empezar">Antes de empezar</a>
+<a href="#00-introduccion" data-slug="00-introduccion">00 · Introducción</a>
+<a href="#01-herramientas" data-slug="01-herramientas">01 · Herramientas</a>
+<a href="#02-diseno-y-alcance" data-slug="02-diseno-y-alcance">02 · Diseño y alcance</a>
+<a href="#03-proyecto-en-godot" data-slug="03-proyecto-en-godot">03 · El proyecto en Godot</a>
+<a href="#04-el-jugador" data-slug="04-el-jugador">04 · El jugador</a>
+<a href="#05-el-mundo" data-slug="05-el-mundo">05 · El mundo</a>
+<a href="#06-combate-y-enemigos" data-slug="06-combate-y-enemigos">06 · Combate y enemigos</a>
+<a href="#07-objetos-e-inventario" data-slug="07-objetos-e-inventario">07 · Objetos e inventario</a>
+<a href="#08-mazmorras-y-jefes" data-slug="08-mazmorras-y-jefes">08 · Mazmorras y jefes</a>
+<a href="#09-interfaz-dialogos-y-guardado" data-slug="09-interfaz-dialogos-y-guardado">09 · Interfaz, diálogos y guardado</a>
+<a href="#10-sonido-y-game-feel" data-slug="10-sonido-y-game-feel">10 · Sonido y «game feel»</a>
+<a href="#11-exportar-y-publicar" data-slug="11-exportar-y-publicar">11 · Exportar y publicar</a>
+<a href="#12-licencias-y-arte-propio" data-slug="12-licencias-y-arte-propio">12 · Licencias y arte propio</a>
+<a href="#13-plan-de-12-semanas" data-slug="13-plan-de-12-semanas">13 · Plan de 12 semanas</a>
+<a href="#14-glosario-y-recursos" data-slug="14-glosario-y-recursos">14 · Glosario y recursos</a>
+<a href="#progreso" data-slug="progreso">Mi progreso</a>
+</nav>
+<main>
+<section id="inicio" hidden><h1>Guía para crear un videojuego de aventura y acción (estilo «Zelda-like»)</h1>
+<p><img alt="Escena de ejemplo con arte original" src="assets/diagramas/banner.svg" /></p>
+<p>Guía <strong>paso a paso, en español</strong>, para desarrollar un videojuego 2D de aventura y acción visto desde arriba
+(el género que mucha gente llama <em>«Zelda-like»</em>): explorar un mundo, pelear con enemigos, encontrar llaves,
+abrir puertas, resolver puzzles y vencer a un jefe.</p>
+<blockquote>
+<p><strong>Es una guía de género, no un clon.</strong> Todo el arte, los nombres y los ejemplos de este repositorio son
+<strong>originales</strong>. No se usa ningún personaje, música, mapa ni gráfico de ninguna franquicia comercial.
+Las mecánicas (moverse, golpear, abrir puertas) son ideas de juego de uso libre; lo que sí está protegido es
+el arte, la música, los nombres y los personajes concretos. Ver <a href="#12-licencias-y-arte-propio">12 · Licencias y arte propio</a>.</p>
+</blockquote>
+<p><strong>Versión web, con audio y casillas de progreso:</strong> <a target="_blank" rel="noopener" href="https://technovahosting.github.io/2026-guia-videojuego-aventura/">https://technovahosting.github.io/2026-guia-videojuego-aventura/</a></p>
+<h2>¿Para quién es?</h2>
+<p>Para alguien que sabe programar un poco (variables, funciones, condicionales) y quiere hacer su primer juego
+completo. No necesitas saber dibujar ni componer: el repositorio trae arte propio de ejemplo y explica dónde
+conseguir recursos libres.</p>
+<h2>Herramientas que usaremos (todas gratuitas)</h2>
+<table>
+<thead>
+<tr>
+<th>Para qué</th>
+<th>Herramienta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motor y editor</td>
+<td><strong><a target="_blank" rel="noopener" href="https://godotengine.org">Godot 4</a></strong> (4.3 o superior), lenguaje GDScript</td>
+</tr>
+<tr>
+<td>Dibujar píxeles</td>
+<td>Pixelorama, LibreSprite o Krita</td>
+</tr>
+<tr>
+<td>Mapas por casillas</td>
+<td>El editor de TileMap de Godot (Tiled es opcional)</td>
+</tr>
+<tr>
+<td>Sonido y música</td>
+<td>jsfxr / ChipTone (efectos), LMMS (música), Audacity (edición)</td>
+</tr>
+<tr>
+<td>Control de versiones</td>
+<td>Git + GitHub</td>
+</tr>
+<tr>
+<td>Publicar</td>
+<td>itch.io (web y escritorio)</td>
+</tr>
+</tbody>
+</table>
+<h2>Índice</h2>
+<table>
+<thead>
+<tr>
+<th>Capítulo</th>
+<th>Qué aprenderás</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#antes-de-empezar">Antes de empezar</a></td>
+<td>Por qué casi nadie termina su primer juego y las tres reglas de esta guía</td>
+</tr>
+<tr>
+<td><a href="#00-introduccion">00 · Introducción</a></td>
+<td>Qué hace a un juego de este género y cómo se ve por dentro</td>
+</tr>
+<tr>
+<td><a href="#01-herramientas">01 · Herramientas</a></td>
+<td>Instalar y configurar todo, paso a paso</td>
+</tr>
+<tr>
+<td><a href="#02-diseno-y-alcance">02 · Diseño y alcance</a></td>
+<td>Documento de diseño, bucle principal y cómo no ahogarte en el proyecto</td>
+</tr>
+<tr>
+<td><a href="#03-proyecto-en-godot">03 · El proyecto en Godot</a></td>
+<td>Estructura de carpetas, escenas, nodos y configuración para pixel art</td>
+</tr>
+<tr>
+<td><a href="#04-el-jugador">04 · El jugador</a></td>
+<td>Movimiento en 8 direcciones, animaciones y entrada</td>
+</tr>
+<tr>
+<td><a href="#05-el-mundo">05 · El mundo</a></td>
+<td>TileMap, colisiones, cámara y cambio de pantalla</td>
+</tr>
+<tr>
+<td><a href="#06-combate-y-enemigos">06 · Combate y enemigos</a></td>
+<td>Hitbox/Hurtbox, vida, retroceso y máquina de estados</td>
+</tr>
+<tr>
+<td><a href="#07-objetos-e-inventario">07 · Objetos e inventario</a></td>
+<td>Llaves, cofres, puertas y estado global del juego</td>
+</tr>
+<tr>
+<td><a href="#08-mazmorras-y-jefes">08 · Mazmorras y jefes</a></td>
+<td>Diseño de niveles, puzzles y pelea final</td>
+</tr>
+<tr>
+<td><a href="#09-interfaz-dialogos-y-guardado">09 · Interfaz, diálogos y guardado</a></td>
+<td>HUD de corazones, cuadros de texto y partidas guardadas</td>
+</tr>
+<tr>
+<td><a href="#10-sonido-y-game-feel">10 · Sonido y «game feel»</a></td>
+<td>Audio, temblor de cámara, parpadeo y pausa de impacto</td>
+</tr>
+<tr>
+<td><a href="#11-exportar-y-publicar">11 · Exportar y publicar</a></td>
+<td>Generar el juego para web y escritorio, y subirlo a itch.io</td>
+</tr>
+<tr>
+<td><a href="#12-licencias-y-arte-propio">12 · Licencias y arte propio</a></td>
+<td>Qué puedes usar, qué evitar y de dónde sacar recursos libres</td>
+</tr>
+<tr>
+<td><a href="#13-plan-de-12-semanas">13 · Plan de 12 semanas</a></td>
+<td>Un calendario realista con metas semanales</td>
+</tr>
+<tr>
+<td><a href="#14-glosario-y-recursos">14 · Glosario y recursos</a></td>
+<td>Vocabulario y lugares para seguir aprendiendo</td>
+</tr>
+<tr>
+<td><a href="#progreso">progreso.md</a></td>
+<td>Lista para marcar, diario de sesiones y tabla de predicciones</td>
+</tr>
+</tbody>
+</table>
+<h2>Arte incluido (CC0)</h2>
+<p><img alt="Sprites y tiles originales" src="assets/diagramas/arte-incluido.svg" /></p>
+<p>La carpeta <a href="assets/sprites"><code>assets/sprites/</code></a> trae PNG de 16 × 16 píxeles listos para importar en Godot:
+héroe, limo (enemigo), corazón, llave, cofre, espada y cinco tiles (pasto, agua, muro, camino y árbol), más
+dos hojas: <code>hoja_objetos.png</code> y <code>tileset.png</code>. Están dedicados al dominio público (<strong>CC0</strong>): úsalos, modifícalos
+y publícalos, incluso en juegos comerciales, sin pedir permiso.</p>
+<h2>Las tres reglas</h2>
+<ol>
+<li><strong>Primero lo jugable, después lo bonito.</strong> Cada capítulo termina con algo que ejecutas.</li>
+<li><strong>Predecir antes de ejecutar.</strong> Cada capítulo trae un bloque «Predice antes de ejecutar»: escribes qué crees que pasará, ejecutas y comparas.</li>
+<li><strong>Poco y diario.</strong> Treinta minutos, seis días, valen más que tres horas el domingo.</li>
+</ol>
+<h2>Cómo usar cada capítulo</h2>
+<ol>
+<li>Escucha (un minuto) o lee <strong>«En pocas palabras»</strong>, al inicio del capítulo.</li>
+<li>Haz lo que dice, <strong>escribiendo tú el código</strong>.</li>
+<li>Resuelve «Predice antes de ejecutar» antes de abrir las respuestas.</li>
+<li>Haz el reto, marca la lista de comprobación y haz un <em>commit</em>.</li>
+<li>Anota en <a href="#progreso">progreso.md</a> qué hiciste y qué no entendiste.</li>
+</ol>
+<p>Los textos y el método siguen el de la ruta de <a target="_blank" rel="noopener" href="https://github.com/technovahosting/2026-claude-computacioncuantica">computación cuántica</a> del mismo autor.</p>
+<h2>Regenerar la página y el audio</h2>
+<pre><code>pip install -r requirements.txt
+python generar_html.py      # después de cambiar cualquier .md
+python generar_audio.py     # si cambió algún «En pocas palabras»: regraba solo lo nuevo y regenera index.html
+</code></pre>
+<p>La voz es <code>es-MX-DaliaNeural</code> (edge-tts). Para grabar, el servicio recibe el texto de «En pocas palabras», que es público.</p>
+<h2>Licencias</h2>
+<ul>
+<li><strong>Código</strong> de los ejemplos: <a href="LICENSE">MIT</a>.</li>
+<li><strong>Textos</strong> de la guía: CC BY 4.0. <strong>Arte</strong> (<code>assets/</code>): CC0. Detalle en <a href="#LICENSE-CONTENIDO">LICENSE-CONTENIDO.md</a>.</li>
+<li>«Zelda» es una marca registrada de Nintendo. Este proyecto no está afiliado ni respaldado por Nintendo, y la
+  palabra se usa solo para describir un género de juego.</li>
+</ul></section>
+<section id="antes-de-empezar" hidden><h1>Antes de empezar: por qué casi nadie termina su primer juego</h1><div class="audio"><b>🎧 Escucha «En pocas palabras»</b><audio controls preload="none" src="audio/antes-de-empezar.mp3"></audio><label>Velocidad <select class="vel"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<h2>En pocas palabras</h2>
+<p>Casi nadie termina su primer juego. No es falta de talento. Es que el proyecto se vuelve enorme y nada se puede jugar durante semanas. Esta guía te pide lo contrario. Primero algo que se juega, aunque sea feo. Después lo mejoras. Predices antes de ejecutar, para aprender de cada error. Y trabajas poco, pero todos los días.</p>
+<h2>Las seis causas</h2>
+<h3>1. Quieres hacer el juego de tus sueños</h3>
+<p>Tu primera idea es un mundo enorme, con historia, mejoras y quince jefes. Es el juego de un equipo grande durante años.</p>
+<p><strong>Qué hacen los que terminan:</strong> hacen una mazmorra, un jefe y un pueblo. Terminado. El juego grande viene después, con lo aprendido.</p>
+<h3>2. Empiezas por lo que se ve, no por lo que se juega</h3>
+<p>Dibujar el mapa perfecto o el personaje ideal da la sensación de avanzar. Pero no hay un juego hasta que alguien puede moverse, golpear y perder.</p>
+<p><strong>Qué hacen los que terminan:</strong> usan cuadrados de colores. Si moverse y golpear es divertido con cuadrados, lo será con arte.</p>
+<h3>3. Ver tutoriales se siente como aprender, pero no lo es</h3>
+<p>Un video claro da la sensación de entender. Al día siguiente no puedes repetir nada. Lo que fija el conocimiento es <strong>recuperarlo</strong>: cerrar el video y hacerlo tú.</p>
+<p><strong>Qué hacen los que terminan:</strong> por cada 10 minutos de video, 20 minutos de hacer algo con las manos.</p>
+<h3>4. Quieres entenderlo todo antes de seguir</h3>
+<p>«No avanzo hasta saber cómo funciona la física por dentro.» Esa pregunta no tiene respuesta corta, y no hace falta para seguir. La comprensión llega en la segunda o tercera vuelta, no en la primera.</p>
+<p><strong>Qué hacen los que terminan:</strong> anotan la duda en el cuaderno (<a href="#progreso">progreso.md</a>) y siguen. Muchas se resuelven solas dos semanas después.</p>
+<h3>5. Pasas semanas sin nada jugable</h3>
+<p>Si pasas un mes preparando herramientas y arte, la motivación se apaga. Cada semana necesita un resultado que puedas ejecutar con <strong>F5</strong>.</p>
+<p><strong>Qué hacen los que terminan:</strong> cada semana cierran con un entregable jugable. Por eso el <a href="#13-plan-de-12-semanas">plan de 12 semanas</a> está hecho así.</p>
+<h3>6. Estudias en tandas largas y raras</h3>
+<p>Cuatro horas el sábado y nada el resto de la semana. Entre una tanda y otra se olvida mucho.</p>
+<p><strong>Qué hacen los que terminan:</strong> treinta o cuarenta minutos casi todos los días.</p>
+<h2>Las tres reglas de esta guía</h2>
+<ol>
+<li><strong>Primero lo jugable, después lo bonito.</strong> Cada capítulo termina con algo que ejecutas. El arte y el pulido van al final.</li>
+<li><strong>Predecir antes de ejecutar.</strong> En cada capítulo hay un bloque «Predice antes de ejecutar». Escribe qué crees que pasará, ejecuta, y compara. Si te equivocas, ahí estás aprendiendo.</li>
+<li><strong>Poco y diario.</strong> Treinta minutos, seis días, valen más que tres horas el domingo.</li>
+</ol>
+<h2>Cómo usar cada capítulo</h2>
+<ol>
+<li>Escucha el audio «En pocas palabras» (un minuto) o léelo. Así sabes de qué trata antes de entrar en detalle.</li>
+<li>Haz lo que dice el capítulo, <strong>escribiendo tú el código</strong>. Copiar y pegar se olvida rápido.</li>
+<li>Resuelve «Predice antes de ejecutar» <strong>antes</strong> de abrir las respuestas.</li>
+<li>Haz el reto.</li>
+<li>Marca la lista de comprobación y haz un <em>commit</em>.</li>
+<li>Anota en <a href="#progreso">progreso.md</a> qué hiciste y qué no entendiste.</li>
+</ol>
+<h2>Si te atascas</h2>
+<ul>
+<li>Si llevas más de 30 minutos con el mismo error, <strong>para</strong>. Anótalo, haz otra cosa y vuelve mañana.</li>
+<li>Lee el mensaje de error completo: casi siempre dice en qué línea y qué esperaba.</li>
+<li>Reduce el problema: copia la parte que falla a una escena vacía y pruébala sola.</li>
+<li>Pregunta, pero con datos: qué querías hacer, qué pasó, qué probaste.</li>
+</ul>
+<h2>De dónde sale este método</h2>
+<p>De lo que se sabe sobre cómo se aprende (práctica de recuperación y repetición espaciada), y del consejo que más se repite entre quienes hacen juegos: alcance pequeño y algo jugable cuanto antes. Es el mismo método de la ruta de <a target="_blank" rel="noopener" href="https://github.com/technovahosting/2026-claude-computacioncuantica">computación cuántica</a> de este mismo autor.</p>
+<p><strong>Siguiente:</strong> <a href="#00-introduccion">00 · Introducción</a></p></section>
+<section id="00-introduccion" hidden><h1>00 · Introducción</h1><div class="audio"><b>🎧 Escucha «En pocas palabras»</b><audio controls preload="none" src="audio/00-introduccion.mp3"></audio><label>Velocidad <select class="vel"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<h2>En pocas palabras</h2>
+<p>Un juego de aventura es un mapa con candados y llaves. Caminas, peleas y abres puertas. Por dentro, todo juego repite un ciclo muchas veces por segundo: lee lo que haces, actualiza el mundo, revisa los choques y dibuja. Godot hace ese ciclo por ti. Tú escribes pequeñas piezas de lógica. En esta guía haces poco, pero lo terminas.</p>
+<h2>¿Qué es un juego de aventura y acción visto desde arriba?</h2>
+<p>Es un juego 2D donde la cámara mira al mundo desde arriba (con un ligero ángulo, pero sin perspectiva real).
+Controlas a un personaje que <strong>explora</strong>, <strong>pelea</strong> y <strong>resuelve problemas</strong> con objetos que va encontrando.</p>
+<p>Los ingredientes que lo definen:</p>
+<table>
+<thead>
+<tr>
+<th>Ingrediente</th>
+<th>Ejemplo en tu juego</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mundo conectado</td>
+<td>Pueblo → bosque → cueva → mazmorra</td>
+</tr>
+<tr>
+<td>Combate sencillo y legible</td>
+<td>Golpe de espada, enemigos con patrones claros</td>
+</tr>
+<tr>
+<td>Progreso por objetos</td>
+<td>Una llave abre una puerta; una linterna permite ver en la cueva</td>
+</tr>
+<tr>
+<td>Salud en corazones</td>
+<td>Tres corazones al inicio, más al encontrar tesoros</td>
+</tr>
+<tr>
+<td>Mazmorras con puzzles</td>
+<td>Salas con bloques, interruptores y un jefe</td>
+</tr>
+<tr>
+<td>Bloqueos suaves</td>
+<td>Un río que solo cruzas cuando consigues la balsa</td>
+</tr>
+</tbody>
+</table>
+<p>Ese último punto es clave: <strong>el diseño del mundo es tan importante como el código</strong>. Un buen juego de este tipo
+casi siempre es un mapa donde los candados (puertas, ríos, rocas) y las llaves (objetos, habilidades) se
+reparten con cuidado.</p>
+<h2>¿Cómo funciona un videojuego por dentro?</h2>
+<p><img alt="Bucle de juego" src="assets/diagramas/bucle-de-juego.svg" /></p>
+<p>Todo juego es un <strong>bucle</strong> que se repite muchas veces por segundo:</p>
+<ol>
+<li><strong>Entrada:</strong> leer teclado, mando o pantalla táctil.</li>
+<li><strong>Actualizar:</strong> mover personajes, aplicar reglas, decidir qué hace cada enemigo.</li>
+<li><strong>Colisiones:</strong> detectar qué toca a qué (pared, golpe, objeto).</li>
+<li><strong>Dibujar:</strong> mostrar el resultado en pantalla.</li>
+</ol>
+<p>Godot ejecuta ese bucle por ti. Tú escribes pequeños trozos de lógica en funciones como <code>_physics_process(delta)</code>,
+y el motor las llama en cada vuelta. <code>delta</code> es el tiempo transcurrido desde la vuelta anterior: se usa para que
+el juego vaya igual de rápido en un equipo lento y en uno rápido.</p>
+<h2>Conceptos técnicos que verás a lo largo de la guía</h2>
+<ul>
+<li><strong>Coordenadas 2D:</strong> <code>x</code> crece hacia la derecha e <code>y</code> crece hacia <strong>abajo</strong>. Es lo contrario de las matemáticas del colegio.</li>
+<li><strong>Vectores:</strong> una dirección con longitud. <code>Vector2(1, 0)</code> es «a la derecha».</li>
+<li><strong>Nodos y escenas:</strong> en Godot todo es un nodo; un conjunto de nodos guardado es una escena reutilizable.</li>
+<li><strong>Señales:</strong> un nodo avisa «me pasó algo» y otro reacciona, sin que se conozcan entre sí.</li>
+<li><strong>Colisiones por capas:</strong> cada objeto dice en qué capa está y con qué capas choca.</li>
+<li><strong>Máquinas de estados:</strong> un enemigo siempre está en un estado (patrullar, perseguir...) y solo uno.</li>
+<li><strong>Datos separados del código:</strong> estadísticas, textos y niveles en recursos o archivos, no escritos a mano en el código.</li>
+<li><strong>Serialización:</strong> convertir el estado del juego en un archivo para guardar la partida.</li>
+</ul>
+<h2>Qué vas a construir</h2>
+<p>Un juego pequeño pero <strong>completo</strong>: un pueblo, un bosque, una mazmorra con un jefe y créditos finales.
+Al terminar tendrás las piezas para crecer: más enemigos, más objetos, más mapas.</p>
+<h2>Consejo antes de empezar</h2>
+<blockquote>
+<p>Los proyectos de juegos no mueren por falta de talento; mueren por <strong>alcance excesivo</strong>. Esta guía te lleva
+a hacer <em>poco y terminado</em>. Un juego de 20 minutos que se puede jugar de principio a fin vale más que
+un mundo enorme a medio hacer.</p>
+</blockquote>
+<p><strong>Siguiente:</strong> <a href="#01-herramientas">01 · Herramientas</a></p></section>
+<section id="01-herramientas" hidden><h1>01 · Herramientas</h1><div class="audio"><b>🎧 Escucha «En pocas palabras»</b><audio controls preload="none" src="audio/01-herramientas.mp3"></audio><label>Velocidad <select class="vel"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<h2>En pocas palabras</h2>
+<p>Todo lo que usas es gratis. El motor es Godot cuatro, en su versión cuatro punto tres o más nueva. Dibujas píxeles con Pixelorama o LibreSprite. Los efectos de sonido salen de jsfxr. Y guardas tu avance con Git. Haz un commit pequeño cada vez que algo funcione.</p>
+<p>Todo lo que usaremos es gratuito. Si ya tienes preferencias, puedes sustituir cualquier herramienta menos el
+motor: los capítulos siguientes están escritos para <strong>Godot 4</strong>.</p>
+<h2>1. Motor: Godot 4</h2>
+<p><a target="_blank" rel="noopener" href="https://godotengine.org">Godot</a> es un motor de código abierto, ligero (unos 100 MB) y muy bueno en 2D.
+No necesita instalación: descargas un ejecutable y lo abres.</p>
+<ol>
+<li>Entra a <a target="_blank" rel="noopener" href="https://godotengine.org/download">https://godotengine.org/download</a> y baja la versión <strong>estándar</strong> (no la «.NET») para tu sistema.
+   Usa la 4.3 o una posterior: desde la 4.3 existe el nodo <code>TileMapLayer</code> que usamos en el capítulo 05.</li>
+<li>Descomprime y abre el programa. Crea una carpeta <code>juegos/</code> y deja ahí el ejecutable.</li>
+<li>En el gestor de proyectos, pulsa <strong>Nuevo proyecto</strong>, elige la carpeta del repositorio y el renderizador
+   <strong>Compatibilidad</strong> (el más portable, ideal para 2D y para exportar a web).</li>
+</ol>
+<blockquote>
+<p><strong>¿Por qué GDScript y no C#?</strong> GDScript se parece a Python, viene integrado y no exige instalar nada más.
+Para un primer juego es la ruta más corta.</p>
+</blockquote>
+<h2>2. Arte en píxeles</h2>
+<p>El estilo <em>pixel art</em> es el más accesible: sprites pequeños (16 × 16) que se dibujan rápido.</p>
+<table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://orama-interactive.itch.io/pixelorama">Pixelorama</a></td>
+<td>Gratis, de código abierto, hecho con Godot. Buena para animar.</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://libresprite.github.io">LibreSprite</a></td>
+<td>Gratis, derivado de las versiones antiguas de Aseprite.</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://krita.org">Krita</a></td>
+<td>Gratis y completo; también sirve para ilustraciones.</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://www.aseprite.org">Aseprite</a></td>
+<td>De pago (o compilar el código fuente). Estándar de la industria.</td>
+</tr>
+</tbody>
+</table>
+<p>Regla de oro: <strong>elige un tamaño de casilla y no lo cambies</strong>. En esta guía: <strong>16 × 16 píxeles</strong>.</p>
+<h2>3. Mapas</h2>
+<p>Godot trae un editor de mapas por casillas (<code>TileMapLayer</code>). Para mapas muy grandes puedes usar
+<a target="_blank" rel="noopener" href="https://www.mapeditor.org">Tiled</a> y luego importarlo, pero <strong>no hace falta</strong> para empezar.</p>
+<h2>4. Sonido y música</h2>
+<table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Herramienta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Efectos de 8 bits (golpes, monedas, pasos)</td>
+<td><a target="_blank" rel="noopener" href="https://sfxr.me">jsfxr</a> o ChipTone, en el navegador</td>
+</tr>
+<tr>
+<td>Música</td>
+<td><a target="_blank" rel="noopener" href="https://lmms.io">LMMS</a> (gratis) o recursos CC0</td>
+</tr>
+<tr>
+<td>Recortar y normalizar audio</td>
+<td><a target="_blank" rel="noopener" href="https://www.audacityteam.org">Audacity</a></td>
+</tr>
+</tbody>
+</table>
+<h2>5. Control de versiones</h2>
+<p>Instala <a target="_blank" rel="noopener" href="https://git-scm.com">Git</a> y crea una cuenta en GitHub. Un juego cambia mucho: sin Git un error
+puede costarte días. Configura el <code>.gitignore</code> para Godot (excluye la carpeta <code>.godot/</code>):</p>
+<pre><code class="language-gitignore"># Godot 4
+.godot/
+*.translation
+export_presets.cfg   # si contiene rutas o claves privadas
+</code></pre>
+<p>Y haz un <em>commit</em> pequeño cada vez que algo funcione:</p>
+<pre><code class="language-bash">git add -A
+git commit -m &quot;El jugador se mueve en 8 direcciones&quot;
+</code></pre>
+<h2>6. Editor de código (opcional)</h2>
+<p>El editor de scripts de Godot es suficiente. Si prefieres otro, <a target="_blank" rel="noopener" href="https://code.visualstudio.com">VS Code</a> con
+la extensión <em>godot-tools</em> ofrece autocompletado y depuración.</p>
+<h2>7. Dónde publicar</h2>
+<p><a target="_blank" rel="noopener" href="https://itch.io">itch.io</a> permite subir tu juego gratis, en web (se juega en el navegador) o como descarga.</p>
+<h2>Lista de comprobación</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox"> Godot 4.3+ abre y puedes crear un proyecto vacío.</label></li>
+<li class="tarea"><label><input type="checkbox"> Tienes un programa para dibujar píxeles.</label></li>
+<li class="tarea"><label><input type="checkbox"> Git está instalado y el proyecto tiene su primer <em>commit</em>.</label></li>
+<li class="tarea"><label><input type="checkbox"> Probaste ejecutar el proyecto vacío con la tecla <strong>F5</strong> (te pedirá elegir la escena principal).</label></li>
+</ul>
+<p><strong>Anterior:</strong> <a href="#00-introduccion">00 · Introducción</a> · <strong>Siguiente:</strong> <a href="#02-diseno-y-alcance">02 · Diseño y alcance</a></p></section>
+<section id="02-diseno-y-alcance" hidden><h1>02 · Diseño y alcance</h1><div class="audio"><b>🎧 Escucha «En pocas palabras»</b><audio controls preload="none" src="audio/02-diseno-y-alcance.mp3"></audio><label>Velocidad <select class="vel"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<h2>En pocas palabras</h2>
+<p>Antes de abrir el editor, escribe tu juego en una hoja. Una frase, el ciclo que el jugador repite, y cuatro reglas: moverse, atacar, recibir daño e interactuar. Luego divide todo en imprescindible, deseable y si sobra tiempo. Calcula el triple del tiempo que crees necesitar, y recorta la lista a la mitad.</p>
+<p>Antes de abrir el editor, escribe en una hoja qué juego vas a hacer. Esa hoja se llama <strong>documento de diseño</strong>
+(GDD) y puede ocupar una sola página.</p>
+<h2>1. La frase del juego</h2>
+<p>Completa: <em>«Eres [personaje] que debe [objetivo] explorando [lugar], con [herramienta principal]»</em>.</p>
+<p>Ejemplo de este repositorio:</p>
+<blockquote>
+<p>Eres <strong>Lía</strong>, una aprendiz de cartógrafa que debe recuperar la <strong>llave del faro</strong> explorando una isla
+con un bosque y una cueva, usando una <strong>espada de práctica</strong> y un <strong>mapa</strong> que se va completando.</p>
+</blockquote>
+<p>(Nombres y mundo inventados para esta guía. Pon los tuyos.)</p>
+<h2>2. El bucle principal</h2>
+<p>El <em>bucle de jugabilidad</em> es lo que el jugador repite minuto a minuto:</p>
+<pre><code>Explorar  →  Encontrar un obstáculo  →  Conseguir una herramienta/llave  →  Superar el obstáculo  →  Explorar más
+</code></pre>
+<p>Si ese ciclo es divertido, el resto es contenido. Si no lo es, más mapas no lo arreglarán.</p>
+<h2>3. Las cuatro reglas del jugador</h2>
+<p>Define de forma muy concreta qué puede hacer:</p>
+<table>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Decisión de diseño de ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moverse</td>
+<td>8 direcciones, velocidad constante (90 px/s)</td>
+</tr>
+<tr>
+<td>Atacar</td>
+<td>Un golpe corto frente al jugador, 0,3 s de recuperación</td>
+</tr>
+<tr>
+<td>Recibir daño</td>
+<td>Retroceso + 1 segundo de invencibilidad parpadeante</td>
+</tr>
+<tr>
+<td>Interactuar</td>
+<td>Una tecla para hablar, abrir cofres y empujar bloques</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Alcance mínimo viable (MVP)</h2>
+<p>Lista <strong>todo</strong> lo que quieres y divídelo en tres columnas:</p>
+<table>
+<thead>
+<tr>
+<th>Imprescindible</th>
+<th>Deseable</th>
+<th>Si sobra tiempo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mover y atacar</td>
+<td>Segundo tipo de enemigo</td>
+<td>Música original</td>
+</tr>
+<tr>
+<td>1 enemigo</td>
+<td>Cofres con objetos</td>
+<td>Mapa completo</td>
+</tr>
+<tr>
+<td>1 mazmorra con llave y jefe</td>
+<td>Diálogos con NPC</td>
+<td>Tienda</td>
+</tr>
+<tr>
+<td>Guardar partida</td>
+<td>Sonido</td>
+<td>Logros</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regla práctica:</strong> multiplica por 3 el tiempo que crees necesitar, y recorta la lista a la mitad.</p>
+<h2>5. Tamaños y números a decidir desde el principio</h2>
+<p>Cambiarlos después es doloroso:</p>
+<table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Valor recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tamaño de casilla</td>
+<td>16 × 16 px</td>
+</tr>
+<tr>
+<td>Resolución interna</td>
+<td>320 × 180 px (cabe 20 × 11,25 casillas; se escala en pantalla)</td>
+</tr>
+<tr>
+<td>Fotogramas por segundo</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Sala / pantalla</td>
+<td>20 × 11 casillas</td>
+</tr>
+<tr>
+<td>Corazones iniciales</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Bocetos en papel</h2>
+<p>Dibuja el mapa del mundo como cuadros y flechas, y el de la mazmorra como un grafo de salas
+(ver el ejemplo siguiente). Marca dónde está cada <strong>candado</strong> y dónde su <strong>llave</strong>.</p>
+<p><img alt="Mapa de una mazmorra por salas" src="assets/diagramas/mapa-mazmorra.svg" /></p>
+<p>Fíjate en cómo la sala de la «Llave pequeña» está <strong>detrás</strong> de la sala de enemigos, y la «Puerta cerrada»
+bloquea el camino al jefe: el jugador está obligado a explorar antes de avanzar.</p>
+<h2>7. Errores comunes</h2>
+<ul>
+<li>Empezar por el mundo enorme y dejar para el final el combate.</li>
+<li>Mezclar estilos de arte al buscar recursos distintos (el juego parecerá un collage).</li>
+<li>No tener una versión jugable de principio a fin hasta el último mes.</li>
+</ul>
+<h2>Reto</h2>
+<p>Escribe tu página de diseño: frase del juego, bucle, 4 reglas del jugador, MVP y un boceto de la primera mazmorra.</p>
+<h2>Lista de comprobación</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox"> Tu frase del juego cabe en dos líneas.</label></li>
+<li class="tarea"><label><input type="checkbox"> El MVP cabe en tu calendario de 12 semanas.</label></li>
+<li class="tarea"><label><input type="checkbox"> Decidiste tamaño de casilla y resolución.</label></li>
+</ul>
+<p><strong>Anterior:</strong> <a href="#01-herramientas">01 · Herramientas</a> · <strong>Siguiente:</strong> <a href="#03-proyecto-en-godot">03 · El proyecto en Godot</a></p></section>
+<section id="03-proyecto-en-godot" hidden><h1>03 · El proyecto en Godot</h1><div class="audio"><b>🎧 Escucha «En pocas palabras»</b><audio controls preload="none" src="audio/03-proyecto-en-godot.mp3"></audio><label>Velocidad <select class="vel"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<h2>En pocas palabras</h2>
+<p>Un juego en Godot es un árbol de nodos. Cada nodo hace una sola cosa. Un conjunto de nodos guardado es una escena, y la puedes reutilizar. Configura la resolución interna en trescientos veinte por ciento ochenta, y el filtro Nearest, para que los píxeles se vean nítidos. Y ponle nombre a las capas de colisión desde el principio.</p>
+<h2>1. Estructura de carpetas</h2>
+<p>Una estructura ordenada desde el día uno evita el caos. Propuesta:</p>
+<pre><code>mi-juego/
+├── project.godot
+├── escenas/
+│   ├── main.tscn
+│   ├── jugador/       jugador.tscn, jugador.gd
+│   ├── enemigos/      limo.tscn, limo.gd
+│   ├── objetos/       llave.tscn, cofre.tscn, puerta.tscn
+│   ├── mundo/         pueblo.tscn, bosque.tscn, mazmorra_1.tscn
+│   └── interfaz/      hud.tscn, dialogo.tscn
+├── scripts/           estado.gd (global), componentes reutilizables
+├── arte/              sprites/, tiles/, interfaz/
+├── audio/             efectos/, musica/
+└── datos/             recursos (.tres) con estadísticas
+</code></pre>
+<p>Regla: <strong>cada escena va junto a su script</strong>. Para componentes compartidos (vida, hitbox) usa <code>scripts/</code>.</p>
+<h2>2. Nodos y escenas</h2>
+<p>En Godot construyes el juego como un <strong>árbol de nodos</strong>. Un nodo hace una cosa (mostrar un sprite, detectar
+colisiones, reproducir sonido). Guardas un árbol como <strong>escena</strong> y la reutilizas: un enemigo es una escena que
+colocas diez veces en el mapa.</p>
+<p><img alt="Árbol de escenas" src="assets/diagramas/arbol-de-escenas.svg" /></p>
+<p>Nodos que más usarás en este género:</p>
+<table>
+<thead>
+<tr>
+<th>Nodo</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Node2D</code></td>
+<td>Contenedor con posición en 2D</td>
+</tr>
+<tr>
+<td><code>CharacterBody2D</code></td>
+<td>Personaje que se mueve y choca con paredes (jugador, enemigos)</td>
+</tr>
+<tr>
+<td><code>Area2D</code></td>
+<td>Zona que detecta solapamientos (golpes, recoger objetos, puertas)</td>
+</tr>
+<tr>
+<td><code>StaticBody2D</code></td>
+<td>Obstáculo fijo (una roca)</td>
+</tr>
+<tr>
+<td><code>CollisionShape2D</code></td>
+<td>La forma de colisión de un cuerpo o área</td>
+</tr>
+<tr>
+<td><code>AnimatedSprite2D</code></td>
+<td>Dibujo animado por cuadros</td>
+</tr>
+<tr>
+<td><code>TileMapLayer</code></td>
+<td>Mapa hecho de casillas</td>
+</tr>
+<tr>
+<td><code>Camera2D</code></td>
+<td>Qué parte del mundo se ve</td>
+</tr>
+<tr>
+<td><code>CanvasLayer</code></td>
+<td>Capa de interfaz que no se mueve con la cámara</td>
+</tr>
+<tr>
+<td><code>AudioStreamPlayer</code></td>
+<td>Reproduce sonido</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Configuración para pixel art</h2>
+<p>Estos ajustes evitan que los píxeles salgan borrosos o con bordes raros. Están en <strong>Proyecto → Configuración del proyecto</strong>
+(activa «Avanzado» arriba a la derecha):</p>
+<ol>
+<li><strong>Display → Window → Size:</strong> <code>Viewport Width = 320</code>, <code>Viewport Height = 180</code>.</li>
+<li><strong>Display → Window → Size:</strong> <code>Window Width Override = 1280</code>, <code>Window Height Override = 720</code> (la ventana inicial, 4 × más grande).</li>
+<li><strong>Display → Window → Stretch:</strong> <code>Mode = canvas_items</code> o <code>viewport</code>, <code>Aspect = keep</code>, y <code>Scale Mode = integer</code> (solo escala por números enteros).</li>
+<li><strong>Rendering → Textures → Canvas Textures:</strong> <code>Default Texture Filter = Nearest</code>.</li>
+<li>Al importar cada PNG (dock <strong>Importar</strong>): comprueba que <em>Filter</em> esté en <code>Nearest</code> y <em>Mipmaps</em> desactivado.</li>
+</ol>
+<p>Con <code>integer</code> el juego se ve nítido solo en múltiplos exactos (×2, ×3, ×4...), y deja barras negras si sobra espacio.</p>
+<h2>4. Escena principal</h2>
+<ol>
+<li>Crea <code>main.tscn</code> con un nodo raíz <code>Node</code> llamado <code>Main</code>.</li>
+<li>Hijo <code>Node2D</code> llamado <code>Mundo</code>; dentro, <code>TileMapLayer</code> llamado <code>Suelo</code>.</li>
+<li>Hijo <code>CharacterBody2D</code> llamado <code>Jugador</code> (lo llenamos en el capítulo 04).</li>
+<li>Hijo <code>CanvasLayer</code> llamado <code>Interfaz</code>.</li>
+<li><strong>Proyecto → Configuración → Application → Run → Main Scene:</strong> elige <code>main.tscn</code>.</li>
+</ol>
+<h2>5. Capas de colisión (decídelas ya)</h2>
+<p>Godot tiene 32 capas. Ponles nombre en <strong>Configuración → Layer Names → 2D Physics</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Nombre</th>
+<th>Quién está ahí</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>mundo</code></td>
+<td>Paredes, rocas, agua</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>jugador</code></td>
+<td>El cuerpo del jugador</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>enemigos</code></td>
+<td>Cuerpos de enemigos</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>hitbox_jugador</code></td>
+<td>La zona de la espada</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>hurtbox_jugador</code></td>
+<td>Donde el jugador recibe daño</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>hitbox_enemigos</code></td>
+<td>Zona de daño de enemigos</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>hurtbox_enemigos</code></td>
+<td>Donde los enemigos reciben daño</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>interaccion</code></td>
+<td>Cofres, puertas, NPC</td>
+</tr>
+</tbody>
+</table>
+<p>Cada objeto tiene dos ajustes: <strong>Layer</strong> («en qué capa estoy») y <strong>Mask</strong> («con cuáles choco»). Con eso la espada
+del jugador solo daña a enemigos y nunca al propio jugador.</p>
+<h2>6. Script mínimo para comprobar que todo funciona</h2>
+<p>En <code>main.tscn</code>, adjunta a <code>Main</code> este script (<code>escenas/main.gd</code>):</p>
+<pre><code class="language-gdscript">extends Node
+
+func _ready() -&gt; void:
+    print(&quot;El juego arrancó&quot;)
+
+func _unhandled_input(event: InputEvent) -&gt; void:
+    if event.is_action_pressed(&quot;ui_cancel&quot;):
+        get_tree().quit()
+</code></pre>
+<p>Pulsa <strong>F5</strong>: verás «El juego arrancó» en la consola de salida, y con <code>Esc</code> se cierra.</p>
+<h2>Predice antes de ejecutar</h2>
+<p>Escribe tu respuesta en <a href="#progreso">progreso.md</a> <strong>antes</strong> de abrir la solución. Luego ejecuta y compara.</p>
+<p><strong>1.</strong> Quitas el filtro <code>Nearest</code> y ejecutas el juego. ¿Cómo se ve el héroe?</p>
+<details><summary>Ver respuesta</summary>
+
+Con bordes borrosos: Godot suaviza los píxeles al escalar. Con `Nearest` se ven cuadrados y nítidos.
+
+</details>
+
+<p><strong>2.</strong> Dejas el modo de escala en <code>integer</code> y estiras la ventana a 1000 × 700. ¿Qué ves?</p>
+<details><summary>Ver respuesta</summary>
+
+El juego se dibuja a ×3 (960 × 540) y sobran barras negras. `integer` solo escala por números enteros, para que ningún píxel quede más grande que otro.
+
+</details>
+
+<h2>Errores comunes</h2>
+<ul>
+<li><strong>Píxeles borrosos:</strong> falta <code>Default Texture Filter = Nearest</code>.</li>
+<li><strong>El personaje atraviesa paredes:</strong> la capa y la máscara no coinciden, o falta el <code>CollisionShape2D</code>.</li>
+<li><strong>«Invalid call. Nonexistent function»:</strong> el script está pegado a otro tipo de nodo del que esperabas.</li>
+</ul>
+<h2>Reto</h2>
+<p>Crea la estructura de carpetas, configura el pixel art, abre la escena <code>Main</code> y haz que se cierre con <code>Esc</code>.</p>
+<h2>Lista de comprobación</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox"> La ventana es 4 × la resolución interna y se ve nítida.</label></li>
+<li class="tarea"><label><input type="checkbox"> Las capas de colisión tienen nombre.</label></li>
+<li class="tarea"><label><input type="checkbox"> El proyecto está en Git con su <code>.gitignore</code>.</label></li>
+</ul>
+<p><strong>Anterior:</strong> <a href="#02-diseno-y-alcance">02 · Diseño y alcance</a> · <strong>Siguiente:</strong> <a href="#04-el-jugador">04 · El jugador</a></p></section>
+<section id="04-el-jugador" hidden><h1>04 · El jugador</h1><div class="audio"><b>🎧 Escucha «En pocas palabras»</b><audio controls preload="none" src="audio/04-el-jugador.mp3"></audio><label>Velocidad <select class="vel"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<h2>En pocas palabras</h2>
+<p>El jugador es un CharacterBody dos D. Defines acciones de entrada, no teclas. Con Input get vector obtienes la dirección ya normalizada, así que en diagonal no va más rápido. Move and slide mueve el cuerpo y lo hace resbalar en las paredes. La espada es una zona que se enciende unos instantes delante del jugador.</p>
+<h2>1. Acciones de entrada</h2>
+<p>Nunca leas «la tecla W» en el código: define <strong>acciones</strong> y mapea las teclas aparte. Así el mismo código
+sirve para teclado y mando.</p>
+<p>En <strong>Proyecto → Configuración → Mapa de entrada (Input Map)</strong> crea:</p>
+<table>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Teclado</th>
+<th>Mando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>izquierda</code></td>
+<td>A, ←</td>
+<td>D-pad izquierda</td>
+</tr>
+<tr>
+<td><code>derecha</code></td>
+<td>D, →</td>
+<td>D-pad derecha</td>
+</tr>
+<tr>
+<td><code>arriba</code></td>
+<td>W, ↑</td>
+<td>D-pad arriba</td>
+</tr>
+<tr>
+<td><code>abajo</code></td>
+<td>S, ↓</td>
+<td>D-pad abajo</td>
+</tr>
+<tr>
+<td><code>atacar</code></td>
+<td>J, Espacio</td>
+<td>Botón A/Cruz</td>
+</tr>
+<tr>
+<td><code>interactuar</code></td>
+<td>K, E</td>
+<td>Botón X/Cuadrado</td>
+</tr>
+</tbody>
+</table>
+<h2>2. La escena del jugador</h2>
+<p>Crea <code>escenas/jugador/jugador.tscn</code>:</p>
+<pre><code>Jugador            (CharacterBody2D)
+├── Sprite         (AnimatedSprite2D)
+├── Cuerpo         (CollisionShape2D)   ← cápsula pequeña en los pies
+├── Hurtbox        (Area2D)             ← capa hurtbox_jugador (ver cap. 06)
+│   └── Forma      (CollisionShape2D)
+└── Espada         (Area2D)             ← capa hitbox_jugador (ver cap. 06)
+    └── Forma      (CollisionShape2D)
+</code></pre>
+<p>Consejo: la colisión contra paredes va <strong>solo en la parte baja</strong> del sprite (los pies). Así el jugador puede
+pasar «por detrás» de árboles y paredes de forma natural, como se espera en vista cenital.</p>
+<h2>3. Movimiento en 8 direcciones</h2>
+<p>Adjunta <code>jugador.gd</code> a <code>Jugador</code>:</p>
+<pre><code class="language-gdscript">extends CharacterBody2D
+
+@export var velocidad: float = 90.0   # píxeles por segundo
+
+func _physics_process(_delta: float) -&gt; void:
+    var direccion := Input.get_vector(&quot;izquierda&quot;, &quot;derecha&quot;, &quot;arriba&quot;, &quot;abajo&quot;)
+    velocity = direccion * velocidad
+    move_and_slide()
+</code></pre>
+<p>Qué ocurre:</p>
+<ul>
+<li><code>Input.get_vector</code> devuelve un vector <strong>ya normalizado</strong>: ir en diagonal no es más rápido que ir recto.</li>
+<li><code>velocity</code> es una propiedad de <code>CharacterBody2D</code>, en píxeles por segundo.</li>
+<li><code>move_and_slide()</code> mueve el cuerpo, <strong>resbala</strong> al chocar con paredes y usa <code>delta</code> internamente
+  (por eso no multiplicas por <code>delta</code>).</li>
+</ul>
+<h3>Matiz: «velocidad de caminar» con aceleración</h3>
+<p>Si quieres arranque y frenado suaves:</p>
+<pre><code class="language-gdscript">@export var aceleracion: float = 800.0
+@export var friccion: float = 900.0
+
+func _physics_process(delta: float) -&gt; void:
+    var direccion := Input.get_vector(&quot;izquierda&quot;, &quot;derecha&quot;, &quot;arriba&quot;, &quot;abajo&quot;)
+    if direccion != Vector2.ZERO:
+        velocity = velocity.move_toward(direccion * velocidad, aceleracion * delta)
+    else:
+        velocity = velocity.move_toward(Vector2.ZERO, friccion * delta)
+    move_and_slide()
+</code></pre>
+<p>Para un juego de aventura clásico suele gustar más el movimiento <strong>seco</strong> (sin aceleración): la primera versión basta.</p>
+<h2>4. Animaciones</h2>
+<p>En el nodo <code>Sprite</code> (<code>AnimatedSprite2D</code>) crea un recurso <strong>SpriteFrames</strong> con estas animaciones
+(un conjunto por cada lado; para izquierda puedes reflejar la de derecha con <code>flip_h</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Animación</th>
+<th>Cuadros</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>quieto_abajo</code>, <code>quieto_arriba</code>, <code>quieto_lado</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>caminar_abajo</code>, <code>caminar_arriba</code>, <code>caminar_lado</code></td>
+<td>4 a 6</td>
+</tr>
+<tr>
+<td><code>atacar_abajo</code>, <code>atacar_arriba</code>, <code>atacar_lado</code></td>
+<td>3 a 4</td>
+</tr>
+</tbody>
+</table>
+<p>Si no tienes aún animaciones, usa el sprite <code>assets/sprites/heroe.png</code> de este repositorio como cuadro único.</p>
+<p>Código para elegir la animación según hacia dónde mira:</p>
+<pre><code class="language-gdscript">var mirando := Vector2.DOWN
+
+func _physics_process(_delta: float) -&gt; void:
+    var direccion := Input.get_vector(&quot;izquierda&quot;, &quot;derecha&quot;, &quot;arriba&quot;, &quot;abajo&quot;)
+    velocity = direccion * velocidad
+    move_and_slide()
+
+    if direccion != Vector2.ZERO:
+        mirando = direccion
+    _animar(direccion != Vector2.ZERO)
+
+func _animar(caminando: bool) -&gt; void:
+    var accion := &quot;caminar&quot; if caminando else &quot;quieto&quot;
+    var lado: String
+    if absf(mirando.x) &gt; absf(mirando.y):
+        lado = &quot;lado&quot;
+        $Sprite.flip_h = mirando.x &lt; 0
+    elif mirando.y &gt; 0:
+        lado = &quot;abajo&quot;
+    else:
+        lado = &quot;arriba&quot;
+    $Sprite.play(&quot;%s_%s&quot; % [accion, lado])
+</code></pre>
+<h2>5. Ataque con espada</h2>
+<p>La espada es un <code>Area2D</code> que normalmente está <strong>apagada</strong> y se activa unos instantes:</p>
+<pre><code class="language-gdscript">var atacando := false
+
+func _unhandled_input(event: InputEvent) -&gt; void:
+    if event.is_action_pressed(&quot;atacar&quot;) and not atacando:
+        _atacar()
+
+func _atacar() -&gt; void:
+    atacando = true
+    # Coloca la zona de la espada delante del jugador
+    $Espada.position = mirando.normalized() * 14
+    $Espada/Forma.disabled = false
+    $Sprite.play(&quot;atacar_&quot; + _lado_actual())
+    await get_tree().create_timer(0.2).timeout   # duración del golpe
+    $Espada/Forma.disabled = true
+    atacando = false
+</code></pre>
+<p>Mientras <code>atacando</code> es verdadero puedes bloquear el movimiento (<code>if atacando: return</code> al inicio de
+<code>_physics_process</code>) para que el golpe se sienta con peso. El daño se aplica en el capítulo 06.</p>
+<blockquote>
+<p>Nota: cambiar <code>disabled</code> en una forma de colisión durante una señal de física debe hacerse con
+<code>set_deferred("disabled", true)</code>. Aquí lo hacemos tras un <code>await</code>, fuera de la señal, y es seguro.</p>
+</blockquote>
+<h2>Predice antes de ejecutar</h2>
+<p>Escribe tu respuesta en <a href="#progreso">progreso.md</a> <strong>antes</strong> de abrir la solución. Luego ejecuta y compara.</p>
+<p><strong>1.</strong> Programas el movimiento con cuatro <code>if Input.is_action_pressed(...)</code> que suman 90 a <code>velocity</code>. Vas en diagonal. ¿Cuánto más rápido vas?</p>
+<details><summary>Ver respuesta</summary>
+
+Un 41 % más rápido (√2 ≈ 1,41): sumas 90 en x y 90 en y, y la longitud de ese vector es 127. `Input.get_vector` ya normaliza la dirección y evita el problema.
+
+</details>
+
+<p><strong>2.</strong> Haces la forma de colisión del tamaño del sprite completo. ¿Qué pasa al pasar detrás de un árbol?</p>
+<details><summary>Ver respuesta</summary>
+
+No puedes pasar «por detrás»: la cabeza choca con el tronco. Con la colisión solo en los pies, el árbol se dibuja por encima de tu cabeza y se siente natural.
+
+</details>
+
+<h2>Errores comunes</h2>
+<ul>
+<li><strong>Va más rápido en diagonal:</strong> estás usando <code>Input.is_action_pressed</code> por separado en lugar de <code>get_vector</code>.</li>
+<li><strong>Se queda pegado a las paredes:</strong> la forma de colisión es más grande que el pasillo; hazla más pequeña.</li>
+<li><strong>Mira al lado equivocado al atacar:</strong> actualiza <code>mirando</code> solo cuando <code>direccion != Vector2.ZERO</code>.</li>
+<li><strong>El sprite se ve «tembloroso»:</strong> activa en Configuración <em>Rendering → 2d → Snap → Snap 2D Transforms to Pixel</em>.</li>
+</ul>
+<h2>Reto</h2>
+<p>Añade una animación de «correr» al mantener pulsado un botón, que aumente la velocidad un 50 %.</p>
+<h2>Lista de comprobación</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox"> Se mueve en 8 direcciones sin ir más rápido en diagonal.</label></li>
+<li class="tarea"><label><input type="checkbox"> Choca con una pared de prueba y resbala.</label></li>
+<li class="tarea"><label><input type="checkbox"> Mira hacia donde se movió por última vez.</label></li>
+<li class="tarea"><label><input type="checkbox"> Al pulsar atacar, la zona de la espada aparece delante y desaparece sola.</label></li>
+</ul>
+<p><strong>Anterior:</strong> <a href="#03-proyecto-en-godot">03 · El proyecto en Godot</a> · <strong>Siguiente:</strong> <a href="#05-el-mundo">05 · El mundo</a></p></section>
+<section id="05-el-mundo" hidden><h1>05 · El mundo</h1><div class="audio"><b>🎧 Escucha «En pocas palabras»</b><audio controls preload="none" src="audio/05-el-mundo.mp3"></audio><label>Velocidad <select class="vel"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<h2>En pocas palabras</h2>
+<p>El mundo se pinta con un TileMapLayer: una cuadrícula de casillas de dieciséis por dieciséis píxeles. Los tiles sólidos llevan colisión. La cámara sigue al jugador, o salta de sala en sala. Cada zona del mundo es su propia escena, y se conecta con las demás mediante áreas de salida.</p>
+<h2>1. Qué es un TileMap</h2>
+<p>Un <strong>tileset</strong> es una imagen con muchos cuadritos (pasto, agua, muro...). Un <strong>TileMapLayer</strong> es una cuadrícula
+donde «pintas» esos cuadritos. Es más rápido que colocar sprites sueltos y permite añadir colisiones a cada casilla.</p>
+<p>El repositorio incluye <code>assets/sprites/tileset.png</code>: cinco tiles de 16 × 16 en una fila
+(pasto, agua, muro, camino, árbol).</p>
+<h2>2. Crear el tileset en Godot (4.3+)</h2>
+<ol>
+<li>Selecciona el nodo <code>Suelo</code> (<code>TileMapLayer</code>). En el inspector, <strong>Tile Set → Nuevo TileSet</strong>.</li>
+<li>Cambia <code>Tile Size</code> a <code>16 × 16</code>.</li>
+<li>Abre el panel <strong>TileSet</strong> (abajo) y arrastra <code>tileset.png</code>. Acepta la creación automática de casillas.</li>
+<li>En el inspector del TileSet añade capas:</li>
+<li><strong>Physics Layers → Añadir elemento</strong> (collision layer = <code>mundo</code>, la capa 1).</li>
+<li>Opcional: <strong>Navigation Layers</strong> si quieres que los enemigos busquen caminos.</li>
+<li>En el panel TileSet, pestaña <strong>Pintar → Physics Layer 0</strong>: dibuja el rectángulo de colisión en los tiles
+   sólidos (muro, agua, árbol). Pasto y camino se dejan sin colisión.</li>
+</ol>
+<h2>3. Pintar el mapa</h2>
+<p>Selecciona <code>Suelo</code>, abre el panel <strong>TileMap</strong> y pinta con el pincel. Recomendaciones:</p>
+<ul>
+<li>Usa <strong>varias capas</strong> (varios nodos <code>TileMapLayer</code>): <code>Suelo</code> (pasto, camino), <code>Obstaculos</code> (árboles, muros) y
+  <code>Decoracion</code> (flores, que se dibuja por encima). Solo <code>Obstaculos</code> lleva colisión.</li>
+<li>Activa el orden <strong>Y-sort</strong> (<code>y_sort_enabled</code>) en la capa de objetos altos para que el jugador pase por delante
+  o por detrás de un árbol según su posición.</li>
+<li>Para ahorrar tiempo, crea un <strong>Terreno (Terrain)</strong> en el TileSet: Godot elige solo el borde correcto al pintar.</li>
+</ul>
+<h2>4. La cámara</h2>
+<p>Añade un <code>Camera2D</code> como hijo del <code>Jugador</code>:</p>
+<pre><code class="language-gdscript"># En jugador.gd
+func _ready() -&gt; void:
+    $Camara.position_smoothing_enabled = true
+    $Camara.position_smoothing_speed = 8.0
+</code></pre>
+<p>Y limita la cámara al mapa para no mostrar vacío fuera de él (en el inspector: <strong>Limit → Left/Top/Right/Bottom</strong>,
+en píxeles). Para mapas grandes, calcula esos límites desde el rectángulo usado del <code>TileMapLayer</code>:</p>
+<pre><code class="language-gdscript">func ajustar_limites(mapa: TileMapLayer) -&gt; void:
+    var usado := mapa.get_used_rect()
+    var tam := mapa.tile_set.tile_size
+    $Camara.limit_left = usado.position.x * tam.x
+    $Camara.limit_top = usado.position.y * tam.y
+    $Camara.limit_right = usado.end.x * tam.x
+    $Camara.limit_bottom = usado.end.y * tam.y
+</code></pre>
+<h2>5. Cambio de pantalla estilo clásico (sala por sala)</h2>
+<p>En lugar de seguir al jugador, la cámara puede <strong>saltar</strong> de sala en sala (cada sala = 20 × 11 casillas = 320 × 176 px):</p>
+<pre><code class="language-gdscript"># En el nodo Mundo
+const TAM_SALA := Vector2(320, 176)
+
+@onready var jugador: CharacterBody2D = $Jugador
+@onready var camara: Camera2D = $Camara   # NO hijo del jugador
+var sala_actual := Vector2i.ZERO
+
+func _process(_delta: float) -&gt; void:
+    var sala := Vector2i((jugador.global_position / TAM_SALA).floor())
+    if sala != sala_actual:
+        sala_actual = sala
+        _mover_camara(Vector2(sala) * TAM_SALA + TAM_SALA / 2.0)
+
+func _mover_camara(destino: Vector2) -&gt; void:
+    get_tree().paused = true                      # congela el juego un instante
+    var tween := create_tween()
+    tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+    tween.tween_property(camara, &quot;global_position&quot;, destino, 0.35)
+    await tween.finished
+    get_tree().paused = false
+</code></pre>
+<p>Para que esto funcione el nodo <code>Camara</code> debe tener <code>process_mode = Always</code> (en el inspector, sección <strong>Process</strong>),
+o la cámara quedaría congelada junto con el resto. Es un detalle que causa muchos «no se mueve la cámara».</p>
+<h2>6. Organizar zonas</h2>
+<p>Cada zona del mundo (pueblo, bosque, mazmorra) es su <strong>propia escena</strong>. Para pasar de una a otra usa una puerta
+o borde con <code>Area2D</code>:</p>
+<pre><code class="language-gdscript"># zona_salida.gd
+extends Area2D
+
+@export_file(&quot;*.tscn&quot;) var escena_destino: String
+@export var punto_llegada: String = &quot;entrada&quot;
+
+func _ready() -&gt; void:
+    body_entered.connect(_al_entrar)
+
+func _al_entrar(cuerpo: Node2D) -&gt; void:
+    if cuerpo.is_in_group(&quot;jugador&quot;):
+        Estado.punto_llegada = punto_llegada
+        get_tree().change_scene_to_file.call_deferred(escena_destino)
+</code></pre>
+<p>(<code>Estado</code> es el <em>autoload</em> que veremos en el capítulo 07. Añade el nodo <code>Jugador</code> al grupo <code>jugador</code> en el
+panel <strong>Nodo → Grupos</strong>.)</p>
+<h2>Predice antes de ejecutar</h2>
+<p>Escribe tu respuesta en <a href="#progreso">progreso.md</a> <strong>antes</strong> de abrir la solución. Luego ejecuta y compara.</p>
+<p><strong>1.</strong> Pintas un muro, pero olvidas dibujar su rectángulo de colisión en el TileSet. ¿Qué pasa al caminar hacia él?</p>
+<details><summary>Ver respuesta</summary>
+
+Lo atraviesas. El dibujo y la colisión son cosas separadas: el tile se ve sólido pero la física no sabe que existe.
+
+</details>
+
+<p><strong>2.</strong> No pones límites a la <code>Camera2D</code> y caminas hasta el borde del mapa. ¿Qué se ve?</p>
+<details><summary>Ver respuesta</summary>
+
+El fondo vacío fuera del mapa. Los límites de la cámara (o los que calculas con `get_used_rect()`) lo evitan.
+
+</details>
+
+<h2>Errores comunes</h2>
+<ul>
+<li><strong>El jugador no choca con el muro:</strong> la capa física del tile es otra que la máscara del jugador.</li>
+<li><strong>Líneas finas entre casillas al mover la cámara:</strong> activa <em>Snap 2D Transforms to Pixel</em> y evita posiciones decimales.</li>
+<li><strong>La cámara en sala-por-sala no se mueve:</strong> <code>process_mode</code> de la cámara y del tween.</li>
+</ul>
+<h2>Reto</h2>
+<p>Pinta un pueblo de 40 × 22 casillas (cuatro salas) con camino, árboles, un lago y una casa, y que la cámara
+salte entre las salas.</p>
+<h2>Lista de comprobación</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox"> Los muros, agua y árboles detienen al jugador.</label></li>
+<li class="tarea"><label><input type="checkbox"> La cámara no muestra zonas vacías.</label></li>
+<li class="tarea"><label><input type="checkbox"> Puedes cambiar a otra escena y volver.</label></li>
+</ul>
+<p><strong>Anterior:</strong> <a href="#04-el-jugador">04 · El jugador</a> · <strong>Siguiente:</strong> <a href="#06-combate-y-enemigos">06 · Combate y enemigos</a></p></section>
+<section id="06-combate-y-enemigos" hidden><h1>06 · Combate y enemigos</h1><div class="audio"><b>🎧 Escucha «En pocas palabras»</b><audio controls preload="none" src="audio/06-combate-y-enemigos.mp3"></audio><label>Velocidad <select class="vel"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<h2>En pocas palabras</h2>
+<p>Separa dos ideas. El hitbox hace daño. El hurtbox lo recibe. Las capas de colisión deciden quién golpea a quién. La vida es una pieza pequeña que pegas a cualquier cosa. Y un enemigo siempre está en un solo estado: patrullar, perseguir, golpeado o muerto. Un buen enemigo se puede aprender.</p>
+<h2>1. Hitbox y Hurtbox</h2>
+<p>Para que el combate sea claro, separa dos ideas:</p>
+<ul>
+<li><strong>Hitbox:</strong> la zona que <strong>hace</strong> daño (la espada, el cuerpo de un enemigo al embestir).</li>
+<li><strong>Hurtbox:</strong> la zona que <strong>recibe</strong> daño (el cuerpo de quien puede ser golpeado).</li>
+</ul>
+<p><img alt="Hitbox y Hurtbox" src="assets/diagramas/hitbox-hurtbox.svg" /></p>
+<p>Ambos son <code>Area2D</code>. La <strong>capa/máscara</strong> decide quién golpea a quién (tabla del capítulo 03).</p>
+<h3>Hitbox (<code>scripts/hitbox.gd</code>)</h3>
+<pre><code class="language-gdscript">class_name Hitbox
+extends Area2D
+
+@export var dano: int = 1
+@export var empuje: float = 140.0   # fuerza del retroceso
+</code></pre>
+<h3>Hurtbox (<code>scripts/hurtbox.gd</code>)</h3>
+<pre><code class="language-gdscript">class_name Hurtbox
+extends Area2D
+
+signal golpeado(hitbox: Hitbox)
+
+func _ready() -&gt; void:
+    area_entered.connect(_al_tocar)
+
+func _al_tocar(area: Area2D) -&gt; void:
+    if area is Hitbox:
+        golpeado.emit(area)
+</code></pre>
+<p>Configura las capas así (ejemplo del jugador atacando a enemigos):</p>
+<table>
+<thead>
+<tr>
+<th>Nodo</th>
+<th>Layer</th>
+<th>Mask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Espada</code> (Hitbox del jugador)</td>
+<td><code>hitbox_jugador</code></td>
+<td><code>hurtbox_enemigos</code></td>
+</tr>
+<tr>
+<td><code>Hurtbox</code> del enemigo</td>
+<td><code>hurtbox_enemigos</code></td>
+<td><code>hitbox_jugador</code></td>
+</tr>
+</tbody>
+</table>
+<h2>2. Componente de vida</h2>
+<p>Un componente reutilizable sirve igual para el jugador, enemigos y hasta para objetos rompibles:</p>
+<pre><code class="language-gdscript">class_name Vida
+extends Node
+
+signal cambio(actual: int, maximo: int)
+signal murio
+
+@export var maxima: int = 3
+var actual: int
+
+func _ready() -&gt; void:
+    actual = maxima
+
+func recibir_dano(cantidad: int) -&gt; void:
+    actual = maxi(actual - cantidad, 0)
+    cambio.emit(actual, maxima)
+    if actual == 0:
+        murio.emit()
+
+func curar(cantidad: int) -&gt; void:
+    actual = mini(actual + cantidad, maxima)
+    cambio.emit(actual, maxima)
+</code></pre>
+<p>Es el principio de <strong>composición</strong>: en vez de una gran clase «Enemigo» que lo hace todo, pegas piezas pequeñas
+(<code>Vida</code>, <code>Hurtbox</code>, <code>Hitbox</code>) a cada escena.</p>
+<h2>3. Retroceso e invencibilidad</h2>
+<p>Cuando algo recibe un golpe, empújalo y hazlo temporalmente intocable, o un solo golpe lo mataría en un
+fotograma:</p>
+<pre><code class="language-gdscript"># En el jugador
+var invencible := false
+var retroceso := Vector2.ZERO
+
+func _al_ser_golpeado(hitbox: Hitbox) -&gt; void:
+    if invencible:
+        return
+    $Vida.recibir_dano(hitbox.dano)
+    var dir := (global_position - hitbox.global_position).normalized()
+    retroceso = dir * hitbox.empuje
+    _invencibilidad(1.0)
+
+func _invencibilidad(segundos: float) -&gt; void:
+    invencible = true
+    var t := create_tween().set_loops(int(segundos / 0.1))
+    t.tween_property($Sprite, &quot;modulate:a&quot;, 0.3, 0.05)
+    t.tween_property($Sprite, &quot;modulate:a&quot;, 1.0, 0.05)
+    await get_tree().create_timer(segundos).timeout
+    invencible = false
+    $Sprite.modulate.a = 1.0
+    # area_entered solo avisa al entrar: si sigues tocando algo que daña, hay que revisarlo aquí
+    for area in $Hurtbox.get_overlapping_areas():
+        if area is Hitbox:
+            _al_ser_golpeado(area)
+            break
+
+func _physics_process(delta: float) -&gt; void:
+    var direccion_entrada := Input.get_vector(&quot;izquierda&quot;, &quot;derecha&quot;, &quot;arriba&quot;, &quot;abajo&quot;)
+    retroceso = retroceso.move_toward(Vector2.ZERO, 600.0 * delta)
+    velocity = direccion_entrada * velocidad + retroceso
+    move_and_slide()
+</code></pre>
+<h2>4. El primer enemigo: el limo</h2>
+<p><img alt="Máquina de estados" src="assets/diagramas/maquina-de-estados.svg" /></p>
+<p>Un enemigo siempre está en <strong>un estado</strong>. Una máquina de estados sencilla con un <code>enum</code>:</p>
+<pre><code class="language-gdscript">extends CharacterBody2D
+
+enum Estado { PATRULLAR, PERSEGUIR, GOLPEADO, MUERTO }
+
+@export var velocidad := 30.0
+@export var rango_vision := 70.0
+var estado := Estado.PATRULLAR
+var jugador: Node2D
+var retroceso := Vector2.ZERO
+var direccion := Vector2.RIGHT
+
+func _ready() -&gt; void:
+    jugador = get_tree().get_first_node_in_group(&quot;jugador&quot;)
+    $Hurtbox.golpeado.connect(_al_ser_golpeado)
+    $Vida.murio.connect(_morir)
+
+func _physics_process(delta: float) -&gt; void:
+    match estado:
+        Estado.PATRULLAR: _patrullar()
+        Estado.PERSEGUIR: _perseguir()
+        Estado.GOLPEADO: _golpeado(delta)
+        Estado.MUERTO: return
+    move_and_slide()
+
+func _patrullar() -&gt; void:
+    velocity = direccion * velocidad * 0.5
+    if is_on_wall():
+        direccion = -direccion
+    if _ve_al_jugador():
+        estado = Estado.PERSEGUIR
+
+func _perseguir() -&gt; void:
+    if not _ve_al_jugador():
+        estado = Estado.PATRULLAR
+        return
+    velocity = (jugador.global_position - global_position).normalized() * velocidad
+
+func _ve_al_jugador() -&gt; bool:
+    return jugador != null and global_position.distance_to(jugador.global_position) &lt; rango_vision
+
+func _al_ser_golpeado(hitbox: Hitbox) -&gt; void:
+    if estado == Estado.MUERTO:
+        return
+    $Vida.recibir_dano(hitbox.dano)
+    retroceso = (global_position - hitbox.global_position).normalized() * hitbox.empuje
+    if estado != Estado.MUERTO:
+        estado = Estado.GOLPEADO
+        await get_tree().create_timer(0.3).timeout
+        if estado == Estado.GOLPEADO:
+            estado = Estado.PERSEGUIR
+
+func _golpeado(delta: float) -&gt; void:
+    retroceso = retroceso.move_toward(Vector2.ZERO, 500.0 * delta)
+    velocity = retroceso
+
+func _morir() -&gt; void:
+    estado = Estado.MUERTO
+    set_physics_process(false)
+    # aquí: partículas, sonido y soltar un corazón
+    queue_free()
+</code></pre>
+<p>Escena del limo:</p>
+<pre><code>Limo            (CharacterBody2D)
+├── Sprite      (AnimatedSprite2D)   ← assets/sprites/limo.png
+├── Cuerpo      (CollisionShape2D)
+├── Hurtbox     (Area2D, script Hurtbox)  ← recibe golpes
+├── Dano        (Area2D, script Hitbox)   ← hace daño al tocar al jugador
+└── Vida        (Node, script Vida)       ← maxima = 2
+</code></pre>
+<h2>5. Diseño de enemigos: patrones legibles</h2>
+<p>Un buen enemigo <strong>se puede aprender</strong>. Reglas útiles:</p>
+<table>
+<thead>
+<tr>
+<th>Principio</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aviso antes de atacar</td>
+<td>El limo se encoge medio segundo antes de embestir</td>
+</tr>
+<tr>
+<td>Un patrón por enemigo</td>
+<td>Uno persigue, otro dispara, otro protege con escudo</td>
+</tr>
+<tr>
+<td>Velocidad menor que la del jugador</td>
+<td>Persigue a 30 px/s mientras el jugador corre a 90 px/s</td>
+</tr>
+<tr>
+<td>Castigo justo</td>
+<td>Pierdes un corazón, no tres</td>
+</tr>
+<tr>
+<td>Variedad con parámetros</td>
+<td>Mismo script con otra velocidad, vida y sprite</td>
+</tr>
+</tbody>
+</table>
+<h2>Predice antes de ejecutar</h2>
+<p>Escribe tu respuesta en <a href="#progreso">progreso.md</a> <strong>antes</strong> de abrir la solución. Luego ejecuta y compara.</p>
+<p><strong>1.</strong> Con el código de este capítulo, te quedas pegado a un limo. Cuando termina tu segundo de invencibilidad, ¿te vuelve a dañar?</p>
+<details><summary>Ver respuesta</summary>
+
+No. `area_entered` solo se emite **al entrar** en la zona, no mientras sigues dentro. Para dañar a quien se queda pegado, al terminar la invencibilidad hay que revisar `get_overlapping_areas()`. El código del capítulo ya lo hace en `_invencibilidad`.
+
+</details>
+
+<p><strong>2.</strong> Pones en la máscara de la espada la capa <code>hurtbox_jugador</code>. ¿Qué ocurre?</p>
+<details><summary>Ver respuesta</summary>
+
+Te golpeas a ti mismo. Por eso conviene dar a cada capa un nombre y revisar la tabla del capítulo 03.
+
+</details>
+
+<h2>Errores comunes</h2>
+<ul>
+<li><strong>El jugador se hace daño a sí mismo:</strong> la máscara de la espada incluye <code>hurtbox_jugador</code>.</li>
+<li><strong>Un enemigo te quita todos los corazones de golpe:</strong> falta la invencibilidad.</li>
+<li><strong>Un enemigo no te vuelve a dañar si sigues tocándolo:</strong> <code>area_entered</code> solo se emite al entrar; revisa <code>get_overlapping_areas()</code> al terminar la invencibilidad.</li>
+<li><strong><code>Cannot call ... deferred</code>:</strong> al activar/desactivar áreas desde dentro de una señal de física usa <code>set_deferred("monitoring", false)</code>.</li>
+<li><strong>El enemigo se queda quieto:</strong> el jugador no está en el grupo <code>jugador</code>.</li>
+</ul>
+<h2>Reto</h2>
+<p>Crea un segundo enemigo, un <strong>murciélago</strong> que vuela sin chocar con paredes y se mueve en zigzag
+(usa <code>sin(Time.get_ticks_msec() / 200.0)</code> para el vaivén).</p>
+<h2>Lista de comprobación</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox"> La espada daña a los enemigos y no al jugador.</label></li>
+<li class="tarea"><label><input type="checkbox"> Un enemigo muere tras 2 golpes y desaparece.</label></li>
+<li class="tarea"><label><input type="checkbox"> El jugador pierde 1 corazón al ser tocado y parpadea un segundo.</label></li>
+<li class="tarea"><label><input type="checkbox"> Hay un retroceso visible al golpear.</label></li>
+</ul>
+<p><strong>Anterior:</strong> <a href="#05-el-mundo">05 · El mundo</a> · <strong>Siguiente:</strong> <a href="#07-objetos-e-inventario">07 · Objetos e inventario</a></p></section>
+<section id="07-objetos-e-inventario" hidden><h1>07 · Objetos e inventario</h1><div class="audio"><b>🎧 Escucha «En pocas palabras»</b><audio controls preload="none" src="audio/07-objetos-e-inventario.mp3"></audio><label>Velocidad <select class="vel"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<h2>En pocas palabras</h2>
+<p>Algunas cosas deben sobrevivir al cambio de escena: las llaves, los corazones, los cofres abiertos. Las guardas en un autoload llamado Estado. Cada objeto tiene un identificador único, para que no reaparezca al volver. Y el Estado avisa con señales, sin conocer a nadie más.</p>
+<h2>1. El estado global del juego (autoload)</h2>
+<p>Algunas cosas deben <strong>sobrevivir al cambio de escena</strong>: cuántas llaves tienes, qué cofres abriste, cuántos
+corazones te quedan. Para eso Godot ofrece los <em>autoloads</em>: scripts que se cargan al inicio y viven siempre.</p>
+<p><code>scripts/estado.gd</code>:</p>
+<pre><code class="language-gdscript">extends Node
+
+signal corazones_cambiaron(actuales: int, maximos: int)
+signal llaves_cambiaron(cantidad: int)
+signal objeto_obtenido(id: StringName)
+
+var corazones_maximos := 3
+var corazones := 3
+var llaves := 0
+var objetos: Dictionary = {}          # id -&gt; true  (p. ej. &amp;&quot;mapa&quot;, &amp;&quot;linterna&quot;)
+var abiertos: Dictionary = {}         # id de cofre/puerta -&gt; true
+var punto_llegada := &quot;entrada&quot;
+
+func dar_dano(cantidad: int) -&gt; void:
+    corazones = maxi(corazones - cantidad, 0)
+    corazones_cambiaron.emit(corazones, corazones_maximos)
+
+func curar(cantidad: int) -&gt; void:
+    corazones = mini(corazones + cantidad, corazones_maximos)
+    corazones_cambiaron.emit(corazones, corazones_maximos)
+
+func sumar_llave() -&gt; void:
+    llaves += 1
+    llaves_cambiaron.emit(llaves)
+
+func gastar_llave() -&gt; bool:
+    if llaves &lt;= 0:
+        return false
+    llaves -= 1
+    llaves_cambiaron.emit(llaves)
+    return true
+
+func dar_objeto(id: StringName) -&gt; void:
+    objetos[id] = true
+    objeto_obtenido.emit(id)
+
+func tiene(id: StringName) -&gt; bool:
+    return objetos.has(id)
+</code></pre>
+<p>Regístralo en <strong>Proyecto → Configuración → Globales (Autoload)</strong>: ruta <code>res://scripts/estado.gd</code>, nombre <code>Estado</code>.
+Desde cualquier script: <code>Estado.sumar_llave()</code>.</p>
+<blockquote>
+<p>Ventaja de las señales: la interfaz <strong>escucha</strong> <code>Estado.corazones_cambiaron</code> y se actualiza sola; el código del
+combate no necesita saber que existe una interfaz.</p>
+</blockquote>
+<h2>2. Objetos recogibles</h2>
+<p>Escena <code>llave.tscn</code>:</p>
+<pre><code>Llave        (Area2D)   ← capa interaccion
+├── Sprite   (Sprite2D) ← assets/sprites/llave.png
+└── Forma    (CollisionShape2D)
+</code></pre>
+<pre><code class="language-gdscript">extends Area2D
+
+@export var id: StringName = &amp;&quot;llave_bosque_1&quot;
+
+func _ready() -&gt; void:
+    if Estado.abiertos.has(id):      # ya fue recogida en esta partida
+        queue_free()
+        return
+    body_entered.connect(_al_tocar)
+
+func _al_tocar(cuerpo: Node2D) -&gt; void:
+    if cuerpo.is_in_group(&quot;jugador&quot;):
+        Estado.abiertos[id] = true
+        Estado.sumar_llave()
+        queue_free()
+</code></pre>
+<p>El <code>id</code> único evita que, al salir y volver a la zona, el objeto reaparezca. Es el mismo truco que usarás para
+cofres, puertas y jefes ya derrotados.</p>
+<h2>3. Cofres</h2>
+<pre><code class="language-gdscript">extends StaticBody2D
+
+@export var id: StringName = &amp;&quot;cofre_cueva_1&quot;
+@export var contenido: StringName = &amp;&quot;linterna&quot;
+var abierto := false
+
+func _ready() -&gt; void:
+    abierto = Estado.abiertos.has(id)
+    _dibujar()
+
+func interactuar() -&gt; void:           # lo llama el jugador al pulsar «interactuar» de frente
+    if abierto:
+        return
+    abierto = true
+    Estado.abiertos[id] = true
+    Estado.dar_objeto(contenido)
+    _dibujar()
+
+func _dibujar() -&gt; void:
+    $Sprite.frame = 1 if abierto else 0
+</code></pre>
+<p>Cómo interactúa el jugador: un <code>Area2D</code> pequeño delante de él (<code>Interaccion</code>, máscara <code>interaccion</code>). Al pulsar la
+acción, pide a los cuerpos que solapa que ejecuten <code>interactuar()</code>:</p>
+<pre><code class="language-gdscript">func _intentar_interactuar() -&gt; void:
+    for cuerpo in $Interaccion.get_overlapping_bodies():
+        if cuerpo.has_method(&quot;interactuar&quot;):
+            cuerpo.interactuar()
+            return
+</code></pre>
+<p><code>has_method</code> te permite usar <strong>duck typing</strong>: «si lo sabe hacer, que lo haga»; no importa si es un cofre,
+un cartel o un NPC.</p>
+<h2>4. Puertas con llave</h2>
+<pre><code class="language-gdscript">extends StaticBody2D
+
+@export var id: StringName = &amp;&quot;puerta_mazmorra_1&quot;
+
+func _ready() -&gt; void:
+    if Estado.abiertos.has(id):
+        queue_free()
+
+func interactuar() -&gt; void:
+    if Estado.gastar_llave():
+        Estado.abiertos[id] = true
+        # animación/sonido de apertura...
+        queue_free()
+    else:
+        print(&quot;Está cerrada con llave&quot;)   # luego: mostrar un cuadro de diálogo
+</code></pre>
+<h2>5. Datos en recursos: objetos como <code>Resource</code></h2>
+<p>Cuando tengas decenas de objetos, define sus datos en archivos en lugar de código:</p>
+<pre><code class="language-gdscript"># scripts/objeto_datos.gd
+class_name ObjetoDatos
+extends Resource
+
+@export var id: StringName
+@export var nombre: String
+@export_multiline var descripcion: String
+@export var icono: Texture2D
+</code></pre>
+<p>Crea archivos <code>.tres</code> (clic derecho en el explorador → <strong>Nuevo recurso → ObjetoDatos</strong>) como
+<code>datos/linterna.tres</code>. Así un diseñador puede añadir objetos sin tocar código.</p>
+<h2>6. Progreso por habilidades (candados y llaves)</h2>
+<p>Piensa en el mundo como una tabla:</p>
+<table>
+<thead>
+<tr>
+<th>Candado</th>
+<th>Llave que lo abre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Puerta de la mazmorra</td>
+<td>Llave pequeña</td>
+</tr>
+<tr>
+<td>Cueva oscura</td>
+<td>Linterna</td>
+</tr>
+<tr>
+<td>Río ancho</td>
+<td>Balsa</td>
+</tr>
+<tr>
+<td>Roca grande</td>
+<td>Pala o martillo</td>
+</tr>
+<tr>
+<td>Jefe final</td>
+<td>Las tres gemas</td>
+</tr>
+</tbody>
+</table>
+<p>Tu trabajo como diseñador es ordenar esa tabla para que el jugador siempre tenga algo nuevo que probar.</p>
+<h2>Predice antes de ejecutar</h2>
+<p>Escribe tu respuesta en <a href="#progreso">progreso.md</a> <strong>antes</strong> de abrir la solución. Luego ejecuta y compara.</p>
+<p><strong>1.</strong> Recoges una llave, sales de la zona y vuelves. ¿Reaparece si no guardas su <code>id</code> en <code>Estado.abiertos</code>?</p>
+<details><summary>Ver respuesta</summary>
+
+Sí: al recargar la escena se crea de nuevo. Con el `id` guardado, `_ready` comprueba que ya se recogió y se borra.
+
+</details>
+
+<p><strong>2.</strong> Dos cofres distintos tienen el mismo <code>id</code>. ¿Qué pasa al abrir el primero?</p>
+<details><summary>Ver respuesta</summary>
+
+El segundo también aparece como abierto y su contenido se pierde. Los `id` deben ser únicos en todo el juego.
+
+</details>
+
+<h2>Errores comunes</h2>
+<ul>
+<li><strong>Los objetos reaparecen al volver a la zona:</strong> falta guardar <code>id</code> en <code>Estado.abiertos</code>.</li>
+<li><strong><code>Estado</code> no existe:</strong> el autoload no está registrado o el nombre es distinto.</li>
+<li><strong>Interactúa a través de una pared:</strong> el área de interacción es demasiado larga.</li>
+</ul>
+<h2>Reto</h2>
+<p>Crea un cartel que muestre un mensaje al interactuar y una puerta que se abra con un interruptor en el suelo.</p>
+<h2>Lista de comprobación</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox"> Recoges una llave y el contador sube.</label></li>
+<li class="tarea"><label><input type="checkbox"> La puerta consume una llave y desaparece.</label></li>
+<li class="tarea"><label><input type="checkbox"> Salir y volver no restaura lo que ya abriste.</label></li>
+</ul>
+<p><strong>Anterior:</strong> <a href="#06-combate-y-enemigos">06 · Combate y enemigos</a> · <strong>Siguiente:</strong> <a href="#08-mazmorras-y-jefes">08 · Mazmorras y jefes</a></p></section>
+<section id="08-mazmorras-y-jefes" hidden><h1>08 · Mazmorras y jefes</h1><div class="audio"><b>🎧 Escucha «En pocas palabras»</b><audio controls preload="none" src="audio/08-mazmorras-y-jefes.mp3"></audio><label>Velocidad <select class="vel"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<h2>En pocas palabras</h2>
+<p>Dibuja la mazmorra como un grafo de salas antes de pintar nada. La llave nunca está detrás de su puerta. Presenta una mecánica sin peligro, practícala, combínala, y recién entonces ponla a prueba. El jefe avisa antes de atacar, queda vulnerable después, y usa la herramienta nueva que ganaste en la mazmorra.</p>
+<p>La mazmorra es el corazón del juego: una zona cerrada con enemigos, puzzles, una herramienta nueva y un jefe.</p>
+<h2>1. Diseñar de afuera hacia adentro: el grafo de salas</h2>
+<p>Antes de pintar nada, dibuja la mazmorra como un <strong>grafo</strong>: cada cuadro es una sala, cada línea una puerta.</p>
+<p><img alt="Mapa de una mazmorra por salas" src="assets/diagramas/mapa-mazmorra.svg" /></p>
+<p>Reglas que funcionan:</p>
+<ol>
+<li><strong>Una sola entrada</strong> y una sola salida (el jefe).</li>
+<li>Al menos un <strong>ciclo</strong> (un atajo que se abre al avanzar) para que no sea un pasillo recto.</li>
+<li>La <strong>llave</strong> nunca está detrás de la puerta que abre.</li>
+<li>Cada 3-4 salas, una <strong>sala de descanso</strong> sin enemigos.</li>
+<li>La herramienta nueva aparece en la <strong>mitad</strong> y se necesita para el <strong>jefe</strong>.</li>
+</ol>
+<h2>2. Ritmo de dificultad</h2>
+<table>
+<thead>
+<tr>
+<th>Sala</th>
+<th>Qué introduce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Un enemigo solo, para practicar el golpe</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Dos enemigos o enemigo nuevo</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Puzzle sin riesgo (bloques)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Recompensa: llave o herramienta</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Combinar puzzle y enemigos</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Jefe</td>
+</tr>
+</tbody>
+</table>
+<p>Regla: <strong>presenta, practica, combina, examina.</strong> Primero enseñas una mecánica sin peligro, luego la combinas.</p>
+<h2>3. Cada sala es una escena</h2>
+<p>Estructura recomendada:</p>
+<pre><code>Sala_Enemigos          (Node2D)
+├── Suelo              (TileMapLayer)
+├── Obstaculos         (TileMapLayer, con colisión)
+├── Puertas            (Node2D)    ← puertas que se cierran mientras haya enemigos
+├── Enemigos           (Node2D)
+└── Salidas            (Node2D)    ← Area2D hacia salas vecinas
+</code></pre>
+<h3>Puertas que se cierran hasta vencer a todos</h3>
+<pre><code class="language-gdscript">extends Node2D
+
+@export var puertas: Array[Node]
+
+func _ready() -&gt; void:
+    for e in $Enemigos.get_children():
+        e.tree_exited.connect(_revisar)
+
+func _revisar() -&gt; void:
+    # Esperamos un fotograma: el hijo aún cuenta mientras sale del árbol
+    await get_tree().process_frame
+    if $Enemigos.get_child_count() == 0:
+        for p in puertas:
+            p.abrir()
+</code></pre>
+<h2>4. Puzzles clásicos</h2>
+<table>
+<thead>
+<tr>
+<th>Puzzle</th>
+<th>Cómo se programa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bloque empujable</strong></td>
+<td><code>CharacterBody2D</code> o <code>RigidBody2D</code> sin gravedad; se mueve una casilla cuando el jugador lo empuja</td>
+</tr>
+<tr>
+<td><strong>Interruptor de suelo</strong></td>
+<td><code>Area2D</code> que detecta jugador o bloque y emite <code>activado</code></td>
+</tr>
+<tr>
+<td><strong>Antorchas</strong></td>
+<td>Varios objetos que se «encienden» al golpearlos; al estar todos encendidos, se abre la puerta</td>
+</tr>
+<tr>
+<td><strong>Secuencia</strong></td>
+<td>Una lista con el orden correcto y un índice que avanza o se reinicia</td>
+</tr>
+<tr>
+<td><strong>Puertas de color</strong></td>
+<td>Un interruptor alterna qué grupo de puertas está abierto</td>
+</tr>
+</tbody>
+</table>
+<p>Ejemplo de interruptor con señal:</p>
+<pre><code class="language-gdscript">extends Area2D
+
+signal activado
+signal desactivado
+var pesos := 0
+
+func _ready() -&gt; void:
+    body_entered.connect(func(_c): _cambiar(+1))
+    body_exited.connect(func(_c): _cambiar(-1))
+
+func _cambiar(d: int) -&gt; void:
+    pesos += d
+    if pesos == 1 and d == 1:
+        activado.emit()
+    elif pesos == 0:
+        desactivado.emit()
+</code></pre>
+<p>Conecta <code>activado</code> a <code>puerta.abrir()</code> desde el editor (pestaña <strong>Nodo → Señales</strong>) sin escribir código extra.</p>
+<h2>5. La pelea contra el jefe</h2>
+<p>Un jefe es un enemigo con <strong>fases</strong> y un patrón largo:</p>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Vida</th>
+<th>Comportamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>100 % – 60 %</td>
+<td>Embiste en línea recta; se puede esquivar fácilmente</td>
+</tr>
+<tr>
+<td>2</td>
+<td>60 % – 30 %</td>
+<td>Embiste y lanza proyectiles lentos</td>
+</tr>
+<tr>
+<td>3</td>
+<td>30 % – 0 %</td>
+<td>Más rápido; la sala se reduce</td>
+</tr>
+</tbody>
+</table>
+<p>Se implementa con la misma máquina de estados del capítulo 06, más un estado por ataque:</p>
+<pre><code class="language-gdscript">enum Estado { INTRO, ELEGIR, EMBESTIR, DISPARAR, ATURDIDO, MUERTO }
+
+func _elegir_ataque() -&gt; void:
+    var fase := _fase()
+    var opciones: Array = [Estado.EMBESTIR]
+    if fase &gt;= 2:
+        opciones.append(Estado.DISPARAR)
+    estado = opciones.pick_random()
+
+func _fase() -&gt; int:
+    var porcentaje := float($Vida.actual) / $Vida.maxima
+    return 1 if porcentaje &gt; 0.6 else (2 if porcentaje &gt; 0.3 else 3)
+</code></pre>
+<p>Principios de diseño del jefe:</p>
+<ul>
+<li><strong>Telegrafiar</strong> cada ataque (animación de aviso de 0,5 s).</li>
+<li>Dejar una <strong>ventana de castigo</strong>: tras embestir queda aturdido y vulnerable.</li>
+<li>Que el jefe use la <strong>herramienta nueva</strong> de la mazmorra (la lección final del nivel).</li>
+<li>Al derrotarlo: <strong>recompensa clara</strong> (contenedor de corazón, objeto de historia) y puerta de salida abierta.</li>
+</ul>
+<h2>Predice antes de ejecutar</h2>
+<p>Escribe tu respuesta en <a href="#progreso">progreso.md</a> <strong>antes</strong> de abrir la solución. Luego ejecuta y compara.</p>
+<p><strong>1.</strong> Una sala tiene tres enemigos. Matas dos. ¿Se abre la puerta?</p>
+<details><summary>Ver respuesta</summary>
+
+No. Solo se abre cuando `$Enemigos.get_child_count()` llega a 0, es decir, al caer el último.
+
+</details>
+
+<p><strong>2.</strong> Colocas la llave pequeña detrás de la puerta que abre. ¿Qué problema aparece?</p>
+<details><summary>Ver respuesta</summary>
+
+El jugador queda bloqueado para siempre: necesita la llave para llegar a la llave. Es el error de diseño más típico.
+
+</details>
+
+<h2>Errores comunes</h2>
+<ul>
+<li>Poner la llave y su puerta en la misma sala.</li>
+<li>Jefes con demasiada vida: la pelea se vuelve aburrida, no difícil.</li>
+<li>Puzzles que dependen de un detalle invisible para el jugador.</li>
+<li>No permitir guardar justo antes del jefe.</li>
+</ul>
+<h2>Reto</h2>
+<p>Diseña en papel una mazmorra de 6 salas con el grafo, la llave, la herramienta y el jefe; luego impleméntala.</p>
+<h2>Lista de comprobación</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox"> Se puede completar la mazmorra de principio a fin.</label></li>
+<li class="tarea"><label><input type="checkbox"> No hay forma de quedarse atrapado sin salida.</label></li>
+<li class="tarea"><label><input type="checkbox"> El jefe tiene aviso, ventana de castigo y recompensa.</label></li>
+</ul>
+<p><strong>Anterior:</strong> <a href="#07-objetos-e-inventario">07 · Objetos e inventario</a> · <strong>Siguiente:</strong> <a href="#09-interfaz-dialogos-y-guardado">09 · Interfaz, diálogos y guardado</a></p></section>
+<section id="09-interfaz-dialogos-y-guardado" hidden><h1>09 · Interfaz, diálogos y guardado</h1><div class="audio"><b>🎧 Escucha «En pocas palabras»</b><audio controls preload="none" src="audio/09-interfaz-dialogos-y-guardado.mp3"></audio><label>Velocidad <select class="vel"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<h2>En pocas palabras</h2>
+<p>La interfaz solo escucha. Los corazones se actualizan cuando el Estado emite una señal. Un diálogo muestra el texto letra por letra y avanza con un botón. Para guardar, escribes un archivo JSON en user, nunca en res. Y guardas en puntos seguros.</p>
+<h2>1. El HUD de corazones</h2>
+<p>El HUD (<em>heads-up display</em>) vive en un <code>CanvasLayer</code> para que no se mueva con la cámara.</p>
+<pre><code>Interfaz               (CanvasLayer)
+└── Corazones          (HBoxContainer)       ← se rellena por código
+</code></pre>
+<p>Usa el sprite <code>assets/sprites/corazon.png</code> (16 × 16). Un corazón lleno y uno vacío (puedes duplicar el PNG y
+oscurecerlo) bastan:</p>
+<pre><code class="language-gdscript">extends HBoxContainer
+
+@export var corazon_lleno: Texture2D
+@export var corazon_vacio: Texture2D
+
+func _ready() -&gt; void:
+    Estado.corazones_cambiaron.connect(_actualizar)
+    _actualizar(Estado.corazones, Estado.corazones_maximos)
+
+func _actualizar(actuales: int, maximos: int) -&gt; void:
+    for hijo in get_children():
+        hijo.queue_free()
+    for i in maximos:
+        var icono := TextureRect.new()
+        icono.texture = corazon_lleno if i &lt; actuales else corazon_vacio
+        icono.stretch_mode = TextureRect.STRETCH_KEEP
+        add_child(icono)
+</code></pre>
+<p>Fíjate: el HUD <strong>solo escucha</strong>. No sabe quién hizo daño ni por qué.</p>
+<p>Otros elementos típicos: contador de llaves, objeto equipado, mini-mapa.</p>
+<h2>2. Cuadros de diálogo</h2>
+<p>Un diálogo es una caja con texto que aparece letra por letra y avanza al pulsar <code>interactuar</code>.</p>
+<pre><code>Dialogo                (CanvasLayer)
+└── Caja               (PanelContainer)
+    └── Texto          (Label, autowrap_mode = Word)
+</code></pre>
+<pre><code class="language-gdscript">extends CanvasLayer
+
+signal termino
+
+var lineas: Array[String] = []
+var indice := 0
+var escribiendo := false
+
+func mostrar(nuevas: Array[String]) -&gt; void:
+    lineas = nuevas
+    indice = 0
+    visible = true
+    get_tree().paused = true
+    process_mode = Node.PROCESS_MODE_ALWAYS
+    _escribir()
+
+func _escribir() -&gt; void:
+    escribiendo = true
+    $Caja/Texto.text = lineas[indice]
+    $Caja/Texto.visible_ratio = 0.0
+    var t := create_tween()
+    t.tween_property($Caja/Texto, &quot;visible_ratio&quot;, 1.0, lineas[indice].length() * 0.03)
+    await t.finished
+    escribiendo = false
+
+func _unhandled_input(event: InputEvent) -&gt; void:
+    if not visible or not event.is_action_pressed(&quot;interactuar&quot;):
+        return
+    if escribiendo:
+        $Caja/Texto.visible_ratio = 1.0   # mostrar de golpe
+        return
+    indice += 1
+    if indice &gt;= lineas.size():
+        visible = false
+        get_tree().paused = false
+        termino.emit()
+    else:
+        _escribir()
+</code></pre>
+<p>Uso desde un personaje o cartel:</p>
+<pre><code class="language-gdscript">func interactuar() -&gt; void:
+    var dialogo := get_tree().get_first_node_in_group(&quot;dialogo&quot;)
+    dialogo.mostrar([&quot;¡Hola, viajera!&quot;, &quot;El faro está al norte, pasando la cueva.&quot;])
+</code></pre>
+<p>(Añade el nodo <code>Dialogo</code> al grupo <code>dialogo</code>. Si usas <code>await t.finished</code> con el juego en pausa, configura el tween
+con <code>.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)</code>.)</p>
+<h2>3. Menú de pausa y menú principal</h2>
+<ul>
+<li><strong>Pausa:</strong> al pulsar <code>ui_cancel</code>, <code>get_tree().paused = true</code> y mostrar un <code>Control</code> con <code>process_mode = Always</code>.</li>
+<li><strong>Menú principal:</strong> una escena con tres botones (<code>Continuar</code>, <code>Nueva partida</code>, <code>Salir</code>) que cambia a <code>main.tscn</code>.</li>
+<li>Usa los nodos <code>Control</code> y <code>Button</code>; Godot reparte automáticamente el foco para mando y teclado.</li>
+</ul>
+<h2>4. Guardar y cargar la partida</h2>
+<p>Guarda <strong>solo los datos que necesitas</strong>, en un formato legible (JSON). En Godot, los archivos del usuario van a
+<code>user://</code>, una carpeta que el motor resuelve según el sistema operativo.</p>
+<p>Añade a <code>estado.gd</code>:</p>
+<pre><code class="language-gdscript">const RUTA := &quot;user://partida.json&quot;
+
+func guardar() -&gt; void:
+    var datos := {
+        &quot;version&quot;: 1,
+        &quot;corazones&quot;: corazones,
+        &quot;corazones_maximos&quot;: corazones_maximos,
+        &quot;llaves&quot;: llaves,
+        &quot;objetos&quot;: objetos.keys(),
+        &quot;abiertos&quot;: abiertos.keys(),
+        &quot;escena&quot;: get_tree().current_scene.scene_file_path,
+    }
+    var f := FileAccess.open(RUTA, FileAccess.WRITE)
+    if f:
+        f.store_string(JSON.stringify(datos))
+
+func cargar() -&gt; bool:
+    if not FileAccess.file_exists(RUTA):
+        return false
+    var f := FileAccess.open(RUTA, FileAccess.READ)
+    var datos = JSON.parse_string(f.get_as_text())
+    if typeof(datos) != TYPE_DICTIONARY:
+        return false
+    corazones = int(datos.get(&quot;corazones&quot;, 3))
+    corazones_maximos = int(datos.get(&quot;corazones_maximos&quot;, 3))
+    llaves = int(datos.get(&quot;llaves&quot;, 0))
+    objetos.clear()
+    for id in datos.get(&quot;objetos&quot;, []):
+        objetos[StringName(id)] = true
+    abiertos.clear()
+    for id in datos.get(&quot;abiertos&quot;, []):
+        abiertos[StringName(id)] = true
+    return true
+</code></pre>
+<p>Buenas prácticas del guardado:</p>
+<ul>
+<li>Incluye un campo <code>version</code> y no confíes ciegamente en el archivo: puede venir de una versión vieja o estar dañado.</li>
+<li>Guarda en <strong>puntos seguros</strong> (al entrar en una zona, al usar una cama o estatua), no en cualquier momento.</li>
+<li>Escribe en <code>user://</code>, nunca en <code>res://</code> (es de solo lectura en el juego exportado).</li>
+<li>Prueba cargar una partida guardada <strong>en una versión nueva</strong> del juego.</li>
+</ul>
+<h2>Predice antes de ejecutar</h2>
+<p>Escribe tu respuesta en <a href="#progreso">progreso.md</a> <strong>antes</strong> de abrir la solución. Luego ejecuta y compara.</p>
+<p><strong>1.</strong> Pones los corazones dentro de <code>Main</code>, sin <code>CanvasLayer</code>. ¿Qué pasa cuando la cámara se mueve?</p>
+<details><summary>Ver respuesta</summary>
+
+Los corazones se quedan en el mundo y salen de la pantalla, porque no pertenecen a una capa de interfaz.
+
+</details>
+
+<p><strong>2.</strong> Guardas la partida en <code>res://</code> y exportas el juego. ¿Qué pasa?</p>
+<details><summary>Ver respuesta</summary>
+
+No se puede guardar: en el juego exportado `res://` es de solo lectura. Usa `user://`.
+
+</details>
+
+<h2>Errores comunes</h2>
+<ul>
+<li><strong>El HUD se mueve con la cámara:</strong> no está dentro de un <code>CanvasLayer</code>.</li>
+<li><strong>El diálogo no responde:</strong> el juego está pausado y el nodo no tiene <code>process_mode = Always</code>.</li>
+<li><strong>Se pierde el progreso al exportar:</strong> se guardó en <code>res://</code>.</li>
+</ul>
+<h2>Reto</h2>
+<p>Añade un contador de llaves en el HUD y una estatua que guarde la partida al interactuar.</p>
+<h2>Lista de comprobación</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox"> Los corazones cambian al recibir daño y curarse.</label></li>
+<li class="tarea"><label><input type="checkbox"> Un NPC dice un diálogo de dos líneas.</label></li>
+<li class="tarea"><label><input type="checkbox"> Cierras el juego, lo abres y continúas con las mismas llaves y cofres abiertos.</label></li>
+</ul>
+<p><strong>Anterior:</strong> <a href="#08-mazmorras-y-jefes">08 · Mazmorras y jefes</a> · <strong>Siguiente:</strong> <a href="#10-sonido-y-game-feel">10 · Sonido y «game feel»</a></p></section>
+<section id="10-sonido-y-game-feel" hidden><h1>10 · Sonido y «game feel»</h1><div class="audio"><b>🎧 Escucha «En pocas palabras»</b><audio controls preload="none" src="audio/10-sonido-y-game-feel.mp3"></audio><label>Velocidad <select class="vel"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<h2>En pocas palabras</h2>
+<p>El game feel es lo que hace que golpear se sienta bien. Un sonido corto, un destello blanco, un retroceso y un temblor de dos o tres píxeles. Una pausa de impacto de menos de una décima de segundo da peso al golpe. Usa pocos efectos, pero en todos los eventos importantes.</p>
+<p>El <em>game feel</em> («sensación de juego») es lo que hace que golpear un limo se sienta bien. Con muy poco código se
+transforma un prototipo plano en algo que da gusto jugar.</p>
+<h2>1. Audio</h2>
+<h3>Efectos</h3>
+<p>Genera los efectos con <a target="_blank" rel="noopener" href="https://sfxr.me">jsfxr</a> (botones <em>Hit/Hurt</em>, <em>Pickup/Coin</em>, <em>Jump</em>...), expórtalos en <code>.wav</code> y
+guárdalos en <code>audio/efectos/</code>. Lo mínimo para el MVP:</p>
+<table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Sonido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Golpe de espada</td>
+<td><code>golpe.wav</code></td>
+</tr>
+<tr>
+<td>Enemigo golpeado</td>
+<td><code>impacto.wav</code></td>
+</tr>
+<tr>
+<td>Jugador herido</td>
+<td><code>herido.wav</code></td>
+</tr>
+<tr>
+<td>Recoger objeto</td>
+<td><code>recoger.wav</code></td>
+</tr>
+<tr>
+<td>Abrir cofre/puerta</td>
+<td><code>abrir.wav</code></td>
+</tr>
+<tr>
+<td>Diálogo (cada letra)</td>
+<td><code>letra.wav</code>, muy corto</td>
+</tr>
+</tbody>
+</table>
+<h3>Reproducirlos</h3>
+<p>Para no crear un reproductor por cada sonido, usa un <em>autoload</em> <code>Audio</code>:</p>
+<pre><code class="language-gdscript">extends Node
+
+func efecto(sonido: AudioStream, volumen_db := 0.0) -&gt; void:
+    var p := AudioStreamPlayer.new()
+    p.stream = sonido
+    p.volume_db = volumen_db
+    p.bus = &amp;&quot;Efectos&quot;
+    add_child(p)
+    p.finished.connect(p.queue_free)
+    p.play()
+</code></pre>
+<p>En el panel <strong>Audio</strong> (abajo) crea los <em>buses</em> <code>Musica</code> y <code>Efectos</code> para poder subir o bajar cada grupo en las opciones.</p>
+<h3>Música</h3>
+<ul>
+<li>Un bucle corto (1-2 minutos) por zona; usa archivos <code>.ogg</code>, que pesan menos que <code>.wav</code>.</li>
+<li>Activa <strong>Loop</strong> en la pestaña <em>Importar</em> del archivo.</li>
+<li>Cambia de pista con un <em>fundido</em>: baja el volumen de la actual, cambia el <code>stream</code> y sube.</li>
+</ul>
+<h2>2. Parpadeo de daño con un <em>shader</em> sencillo</h2>
+<p>Un destello blanco al ser golpeado comunica el impacto. Crea un material en el <code>Sprite</code> con este <em>shader</em> (<code>flash.gdshader</code>):</p>
+<pre><code class="language-glsl">shader_type canvas_item;
+uniform float destello : hint_range(0.0, 1.0) = 0.0;
+
+void fragment() {
+    vec4 c = texture(TEXTURE, UV);
+    COLOR = vec4(mix(c.rgb, vec3(1.0), destello), c.a);
+}
+</code></pre>
+<p>Y en código:</p>
+<pre><code class="language-gdscript">func destellar() -&gt; void:
+    var mat := $Sprite.material as ShaderMaterial
+    mat.set_shader_parameter(&quot;destello&quot;, 1.0)
+    var t := create_tween()
+    t.tween_property(mat, &quot;shader_parameter/destello&quot;, 0.0, 0.15)
+</code></pre>
+<h2>3. Temblor de cámara</h2>
+<pre><code class="language-gdscript"># En el script de la cámara
+var fuerza := 0.0
+
+func temblar(f := 3.0) -&gt; void:
+    fuerza = f
+
+func _process(delta: float) -&gt; void:
+    offset = Vector2(randf_range(-fuerza, fuerza), randf_range(-fuerza, fuerza))
+    fuerza = move_toward(fuerza, 0.0, 20.0 * delta)
+</code></pre>
+<p>Úsalo con moderación: 2-4 píxeles al recibir daño, un poco más con el jefe.</p>
+<h2>4. Pausa de impacto (<em>hit stop</em>)</h2>
+<p>Congelar el juego 0,05 a 0,08 segundos al conectar un golpe da sensación de peso:</p>
+<pre><code class="language-gdscript">func pausa_de_impacto(segundos := 0.06) -&gt; void:
+    Engine.time_scale = 0.05
+    await get_tree().create_timer(segundos, true, false, true).timeout   # ignora time_scale
+    Engine.time_scale = 1.0
+</code></pre>
+<p>(El cuarto argumento, <code>ignore_time_scale</code>, hace que el temporizador cuente en tiempo real.)</p>
+<h2>5. Partículas y detalles</h2>
+<ul>
+<li><code>CPUParticles2D</code> para polvo al caminar, chispas al golpear y humo al morir un enemigo.</li>
+<li>Una pequeña <strong>sombra</strong> ovalada bajo los personajes ayuda a leer la posición.</li>
+<li>Que los enemigos suelten un corazón o monedas <strong>a veces</strong> (probabilidad <code>randf() &lt; 0.2</code>) mantiene el interés.</li>
+<li>Anticipación y recuperación en las animaciones: preparar el golpe, golpear, volver a la pose.</li>
+</ul>
+<h2>6. Checklist de sensación</h2>
+<table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Visual</th>
+<th>Sonido</th>
+<th>Movimiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Golpear</td>
+<td>Destello en el enemigo</td>
+<td>Impacto</td>
+<td>Retroceso + hit stop</td>
+</tr>
+<tr>
+<td>Recibir daño</td>
+<td>Parpadeo</td>
+<td>Herido</td>
+<td>Retroceso + temblor</td>
+</tr>
+<tr>
+<td>Recoger</td>
+<td>Brillo breve</td>
+<td>Recoger</td>
+<td>El objeto sube y desaparece</td>
+</tr>
+<tr>
+<td>Abrir cofre</td>
+<td>Tapa se abre</td>
+<td>Abrir</td>
+<td>Pausa de un segundo y mostrar objeto</td>
+</tr>
+<tr>
+<td>Derrotar jefe</td>
+<td>Explosión de partículas</td>
+<td>Fanfarria</td>
+<td>Temblor largo</td>
+</tr>
+</tbody>
+</table>
+<h2>Predice antes de ejecutar</h2>
+<p>Escribe tu respuesta en <a href="#progreso">progreso.md</a> <strong>antes</strong> de abrir la solución. Luego ejecuta y compara.</p>
+<p><strong>1.</strong> En la pausa de impacto, el temporizador no ignora <code>time_scale</code> y lo dejas en 0,06 s con <code>Engine.time_scale = 0.05</code>. ¿Cuánto dura la pausa?</p>
+<details><summary>Ver respuesta</summary>
+
+Más de un segundo (0,06 ÷ 0,05 = 1,2 s). Por eso `create_timer` lleva el cuarto argumento en `true`: cuenta en tiempo real.
+
+</details>
+
+<p><strong>2.</strong> Subes el temblor de cámara a 12 píxeles para todos los golpes. ¿Qué pasa con el jefe?</p>
+<details><summary>Ver respuesta</summary>
+
+Ya no hay diferencia: si todo tiembla mucho, nada se siente especial. Reserva lo fuerte para eventos grandes.
+
+</details>
+
+<h2>Errores comunes</h2>
+<ul>
+<li><strong>Los sonidos suenan cortados:</strong> reproduces el mismo <code>AudioStreamPlayer</code> varias veces; usa uno nuevo por efecto.</li>
+<li><strong>El juego se queda lento:</strong> olvidaste restaurar <code>Engine.time_scale = 1.0</code>.</li>
+<li><strong>Demasiado temblor:</strong> el exceso de efectos cansa; sube la intensidad solo para eventos grandes.</li>
+</ul>
+<h2>Reto</h2>
+<p>Añade un efecto de partículas al derrotar un enemigo y un sonido distinto para cada tipo de golpe.</p>
+<h2>Lista de comprobación</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox"> Cada acción importante tiene sonido y reacción visual.</label></li>
+<li class="tarea"><label><input type="checkbox"> Puedes bajar música y efectos por separado.</label></li>
+<li class="tarea"><label><input type="checkbox"> No hay efectos que se queden «pegados».</label></li>
+</ul>
+<p><strong>Anterior:</strong> <a href="#09-interfaz-dialogos-y-guardado">09 · Interfaz, diálogos y guardado</a> · <strong>Siguiente:</strong> <a href="#11-exportar-y-publicar">11 · Exportar y publicar</a></p></section>
+<section id="11-exportar-y-publicar" hidden><h1>11 · Exportar y publicar</h1><div class="audio"><b>🎧 Escucha «En pocas palabras»</b><audio controls preload="none" src="audio/11-exportar-y-publicar.mp3"></audio><label>Velocidad <select class="vel"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<h2>En pocas palabras</h2>
+<p>Para exportar, instala primero las plantillas de exportación. Empieza solo por web y escritorio. Prueba siempre la versión exportada, en otra computadora. En itch punto io, sube un zip con index punto html en la raíz. Luego pide a tres personas que lo jueguen sin ayuda, y mira dónde se atascan.</p>
+<h2>1. Plantillas de exportación</h2>
+<p>Godot necesita unos archivos adicionales para empaquetar tu juego:</p>
+<ol>
+<li>Menú <strong>Editor → Administrar plantillas de exportación</strong>.</li>
+<li>Pulsa <strong>Descargar e instalar</strong> (coinciden con tu versión exacta de Godot).</li>
+</ol>
+<h2>2. Crear los ajustes de exportación</h2>
+<p><strong>Proyecto → Exportar → Añadir...</strong> y crea una plataforma:</p>
+<table>
+<thead>
+<tr>
+<th>Plataforma</th>
+<th>Resultado</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Web</strong></td>
+<td>Carpeta con <code>index.html</code></td>
+<td>Se juega en el navegador. Ideal para compartir en itch.io</td>
+</tr>
+<tr>
+<td><strong>Windows</strong></td>
+<td><code>.exe</code></td>
+<td>Activa «Embed PCK» para tener un solo archivo</td>
+</tr>
+<tr>
+<td><strong>Linux</strong></td>
+<td>Ejecutable</td>
+<td>Requiere permisos de ejecución</td>
+</tr>
+<tr>
+<td><strong>macOS</strong></td>
+<td><code>.app</code> / <code>.zip</code></td>
+<td>Sin firma de Apple, el sistema mostrará advertencias</td>
+</tr>
+<tr>
+<td><strong>Android</strong></td>
+<td><code>.apk</code> / <code>.aab</code></td>
+<td>Pide instalar el SDK de Android y un <em>keystore</em></td>
+</tr>
+</tbody>
+</table>
+<p>Empieza <strong>solo por Web y escritorio</strong>; móvil tiene mucho trabajo adicional (controles táctiles, permisos).</p>
+<h3>Si exportas a Web</h3>
+<ul>
+<li>Usa el renderizador <strong>Compatibilidad</strong> (ya recomendado en el capítulo 01).</li>
+<li>Godot 4 exporta con hilos desactivados por defecto en versiones recientes; si tu versión lo requiere, itch.io
+  permite activar <em>SharedArrayBuffer</em> en la configuración del proyecto.</li>
+<li>Prueba <strong>siempre</strong> desde un servidor, no abriendo <code>index.html</code> con doble clic (los navegadores bloquean archivos locales).
+  Godot trae uno: <strong>Depurar → Ejecutar en el navegador</strong>.</li>
+</ul>
+<h2>3. Lista antes de exportar</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox"> El juego se puede completar de principio a fin.</label></li>
+<li class="tarea"><label><input type="checkbox"> Hay un menú principal y créditos con tus nombres y las licencias de los recursos usados.</label></li>
+<li class="tarea"><label><input type="checkbox"> El guardado va a <code>user://</code>.</label></li>
+<li class="tarea"><label><input type="checkbox"> Probaste la versión exportada <strong>en otra computadora</strong> (o al menos en otro usuario del sistema).</label></li>
+<li class="tarea"><label><input type="checkbox"> El icono del juego y el nombre están configurados (<strong>Proyecto → Configuración → Application → Config</strong>).</label></li>
+<li class="tarea"><label><input type="checkbox"> Revisaste que no queden mensajes de depuración (<code>print</code>) ni escenas de prueba.</label></li>
+</ul>
+<h2>4. Publicar en itch.io</h2>
+<ol>
+<li>Crea una cuenta en <a target="_blank" rel="noopener" href="https://itch.io">https://itch.io</a> y pulsa <strong>Upload new project</strong>.</li>
+<li><strong>Kind of project:</strong> <em>HTML</em> si subes la versión web.</li>
+<li>Comprime la carpeta exportada en un <code>.zip</code> con <code>index.html</code> en la raíz y súbelo; marca <strong>This file will be played in the browser</strong>.</li>
+<li>Define el tamaño del visor (por ejemplo 1280 × 720) y activa pantalla completa.</li>
+<li>Escribe la descripción, capturas de pantalla y las <strong>etiquetas</strong> (<em>adventure</em>, <em>pixel-art</em>, <em>action</em>, <em>godot</em>).</li>
+<li>En <strong>Visibility</strong> elige <em>Draft</em> para probar y <em>Public</em> al terminar.</li>
+</ol>
+<p>Para la versión de escritorio, sube un <code>.zip</code> por sistema operativo.</p>
+<h3>Subida automática con <code>butler</code></h3>
+<p><code>butler</code> es la herramienta de línea de comandos de itch.io:</p>
+<pre><code class="language-bash">butler push build/web  tu-usuario/tu-juego:web
+butler push build/win  tu-usuario/tu-juego:windows
+</code></pre>
+<h2>5. Después de publicar</h2>
+<ul>
+<li>Pide a amigos que lo jueguen <strong>sin ayuda</strong> y mira dónde se atascan. Sus dudas son tus errores de diseño.</li>
+<li>Abre un registro de cambios y publica actualizaciones pequeñas.</li>
+<li>Participa en una <em>game jam</em> (itch.io tiene varias): son plazos cortos que obligan a terminar.</li>
+</ul>
+<h2>Errores comunes</h2>
+<ul>
+<li><strong>«Export templates are missing»:</strong> falta instalarlas (paso 1).</li>
+<li><strong>Pantalla en negro en la web:</strong> abriste <code>index.html</code> desde el disco; sírvelo desde un servidor.</li>
+<li><strong>No guarda la partida en la web:</strong> el navegador bloquea el almacenamiento (modo privado) o no se permitió persistencia.</li>
+<li><strong>El <code>.exe</code> se queda abierto:</strong> falta cerrar con <code>get_tree().quit()</code> en el botón Salir.</li>
+</ul>
+<h2>Reto</h2>
+<p>Exporta a Web, súbelo como borrador a itch.io y pide a tres personas que lo prueben.</p>
+<p><strong>Anterior:</strong> <a href="#10-sonido-y-game-feel">10 · Sonido y «game feel»</a> · <strong>Siguiente:</strong> <a href="#12-licencias-y-arte-propio">12 · Licencias y arte propio</a></p></section>
+<section id="12-licencias-y-arte-propio" hidden><h1>12 · Licencias y arte propio</h1><div class="audio"><b>🎧 Escucha «En pocas palabras»</b><audio controls preload="none" src="audio/12-licencias-y-arte-propio.mp3"></audio><label>Velocidad <select class="vel"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<h2>En pocas palabras</h2>
+<p>Las ideas y las mecánicas de juego son libres. Los personajes, nombres, gráficos y música de una franquicia no lo son. Inspírate en el género, pero crea tu propio mundo. Anota cada recurso externo con su autor y su licencia. Y todo el arte de este repositorio puedes usarlo, porque es dominio público.</p>
+<blockquote>
+<p>Esta sección es una guía práctica, <strong>no asesoría legal</strong>. Si vas a vender tu juego o tienes dudas sobre un
+caso concreto, consulta con un profesional de propiedad intelectual de tu país.</p>
+</blockquote>
+<h2>1. Qué se puede usar y qué no</h2>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>¿Libre de usar?</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mecánicas</strong> (mover, golpear, abrir puertas, corazones de vida)</td>
+<td><strong>Sí</strong></td>
+<td>Las ideas y reglas de juego no se protegen como tal</td>
+</tr>
+<tr>
+<td><strong>Género</strong> (aventura vista desde arriba)</td>
+<td><strong>Sí</strong></td>
+<td>Es una categoría, no una obra</td>
+</tr>
+<tr>
+<td><strong>Personajes, nombres, historia</strong> de una franquicia</td>
+<td><strong>No</strong></td>
+<td>Protegidos por derechos de autor y marcas</td>
+</tr>
+<tr>
+<td><strong>Gráficos, sprites, mapas, música, sonidos</strong> de un juego comercial</td>
+<td><strong>No</strong></td>
+<td>Aunque los «redibujes casi igual»</td>
+</tr>
+<tr>
+<td><strong>Marcas y logos</strong> (nombre del juego, símbolos reconocibles)</td>
+<td><strong>No</strong></td>
+<td>Marcas registradas</td>
+</tr>
+<tr>
+<td><strong>Arte hecho por ti</strong></td>
+<td><strong>Sí</strong></td>
+<td>Eres autor y decides la licencia</td>
+</tr>
+<tr>
+<td><strong>Recursos con licencia libre</strong> (CC0, CC BY...)</td>
+<td><strong>Sí, con condiciones</strong></td>
+<td>Lee la licencia de cada recurso</td>
+</tr>
+</tbody>
+</table>
+<p>La regla simple: <strong>inspírate en las ideas, crea tu propio contenido.</strong> Un juego del mismo género con nombre,
+personajes y arte propios es perfectamente legítimo (y así nacieron muchos juegos que hoy conocemos).</p>
+<h2>2. Cómo evitar parecerte demasiado a otro juego</h2>
+<ul>
+<li>Inventa <strong>tu mundo</strong>: nombres de lugares, criaturas y personajes originales.</li>
+<li>Define tu <strong>paleta de colores</strong> y estilo de dibujo; no calques composiciones, siluetas ni diseños reconocibles.</li>
+<li>No uses nombres, frases ni símbolos de otra franquicia, ni como «guiño».</li>
+<li>Compón tu propia música o usa pistas con licencia clara.</li>
+<li>Si algo se parece a un diseño famoso, cámbialo hasta que no se pueda confundir.</li>
+</ul>
+<h2>3. Tipos de licencia</h2>
+<table>
+<thead>
+<tr>
+<th>Licencia</th>
+<th>Qué permite</th>
+<th>Qué exige</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CC0</strong> (dominio público)</td>
+<td>Todo, incluso uso comercial</td>
+<td>Nada</td>
+</tr>
+<tr>
+<td><strong>CC BY 4.0</strong></td>
+<td>Usar, modificar y vender</td>
+<td>Dar crédito al autor</td>
+</tr>
+<tr>
+<td><strong>CC BY-SA</strong></td>
+<td>Usar y modificar</td>
+<td>Crédito y mantener la misma licencia en obras derivadas</td>
+</tr>
+<tr>
+<td><strong>CC BY-NC</strong></td>
+<td>Uso no comercial</td>
+<td>No puedes vender el juego con eso</td>
+</tr>
+<tr>
+<td><strong>MIT / Apache 2.0</strong> (código)</td>
+<td>Usar y vender</td>
+<td>Conservar el aviso de copyright y la licencia</td>
+</tr>
+<tr>
+<td><strong>GPL</strong> (código)</td>
+<td>Usar y modificar</td>
+<td>Tu código también debe ser GPL si lo incluyes</td>
+</tr>
+<tr>
+<td><strong>«Todos los derechos reservados»</strong></td>
+<td>Nada sin permiso</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Mantén un archivo <code>CREDITOS.md</code> con cada recurso: <strong>nombre, autor, enlace y licencia</strong>. Es un hábito que te salva más adelante.</p>
+<h2>4. De dónde sacar recursos libres</h2>
+<table>
+<thead>
+<tr>
+<th>Sitio</th>
+<th>Tipo</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://kenney.nl/assets">Kenney</a></td>
+<td>Sprites, tiles, interfaz, sonidos</td>
+<td>Todo <strong>CC0</strong></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://opengameart.org">OpenGameArt</a></td>
+<td>Arte, música, sonidos</td>
+<td>Cada recurso tiene <strong>su propia licencia</strong>: revísala</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://itch.io/game-assets/free">itch.io (Assets)</a></td>
+<td>Paquetes gratuitos</td>
+<td>Licencia distinta en cada paquete</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://freesound.org">Freesound</a></td>
+<td>Sonidos</td>
+<td>Licencias variadas (CC0, CC BY...)</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://fonts.google.com">Google Fonts</a></td>
+<td>Tipografías</td>
+<td>Mayoría bajo SIL Open Font License</td>
+</tr>
+</tbody>
+</table>
+<p>Antes de descargar, <strong>comprueba la licencia en la página del recurso</strong>, no en un listado de terceros.</p>
+<h2>5. El arte incluido en este repositorio</h2>
+<p>Todo lo de la carpeta <a href="../assets"><code>assets/</code></a> fue <strong>dibujado desde cero para esta guía</strong>, píxel por píxel, y está
+dedicado al dominio público bajo <strong>CC0 1.0</strong>. Puedes usarlo, cambiarlo, venderlo y publicarlo sin dar crédito
+(aunque se agradece).</p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sprites/heroe.png</code></td>
+<td>Personaje del jugador (16 × 16)</td>
+</tr>
+<tr>
+<td><code>sprites/limo.png</code></td>
+<td>Enemigo básico</td>
+</tr>
+<tr>
+<td><code>sprites/corazon.png</code></td>
+<td>Icono de vida</td>
+</tr>
+<tr>
+<td><code>sprites/llave.png</code></td>
+<td>Llave pequeña</td>
+</tr>
+<tr>
+<td><code>sprites/cofre.png</code></td>
+<td>Cofre</td>
+</tr>
+<tr>
+<td><code>sprites/espada.png</code></td>
+<td>Icono de espada</td>
+</tr>
+<tr>
+<td><code>sprites/tile_*.png</code></td>
+<td>Pasto, agua, muro, camino, árbol</td>
+</tr>
+<tr>
+<td><code>sprites/tileset.png</code>, <code>hoja_objetos.png</code></td>
+<td>Hojas de sprites ya armadas</td>
+</tr>
+<tr>
+<td><code>diagramas/*.svg</code></td>
+<td>Diagramas de la guía</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Cómo crear tu propio arte original</h2>
+<ol>
+<li><strong>Cuadrícula de 16 × 16</strong> y una <strong>paleta limitada</strong> (8 a 16 colores). Menos colores = estilo más coherente.</li>
+<li>Dibuja la <strong>silueta</strong> primero: si se reconoce en negro, el diseño funciona.</li>
+<li>Define un <strong>color de borde</strong> oscuro común (así lo hicimos con <code>#26233a</code>) para que todo parezca de la misma familia.</li>
+<li>Cambia de color para crear <strong>variantes</strong> (el limo verde, el rojo, el dorado) sin dibujar de nuevo.</li>
+<li>Prueba el sprite <strong>en el juego</strong>, a tamaño real: lo que se ve bien ampliado puede no leerse a 16 píxeles.</li>
+<li>Para música y sonido, genera todo con jsfxr y LMMS: lo que produces es tuyo.</li>
+</ol>
+<h2>7. Qué licencia poner a tu juego</h2>
+<ul>
+<li>Si publicas <strong>código</strong>, añade un archivo <code>LICENSE</code> (MIT es la opción simple).</li>
+<li>Si publicas <strong>arte propio</strong>, elige CC0 o CC BY.</li>
+<li>En el juego exportado incluye una pantalla de <strong>créditos</strong> con todo el material de terceros.</li>
+</ul>
+<h2>Lista de comprobación</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox"> Ningún nombre, personaje ni gráfico viene de una franquicia ajena.</label></li>
+<li class="tarea"><label><input type="checkbox"> Cada recurso externo está en <code>CREDITOS.md</code> con su licencia.</label></li>
+<li class="tarea"><label><input type="checkbox"> Las licencias permiten el uso que vas a hacer (¿vas a vender el juego?).</label></li>
+<li class="tarea"><label><input type="checkbox"> Tienes pantalla de créditos.</label></li>
+</ul>
+<p><strong>Anterior:</strong> <a href="#11-exportar-y-publicar">11 · Exportar y publicar</a> · <strong>Siguiente:</strong> <a href="#13-plan-de-12-semanas">13 · Plan de 12 semanas</a></p></section>
+<section id="13-plan-de-12-semanas" hidden><h1>13 · Plan de 12 semanas</h1><div class="audio"><b>🎧 Escucha «En pocas palabras»</b><audio controls preload="none" src="audio/13-plan-de-12-semanas.mp3"></audio><label>Velocidad <select class="vel"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<h2>En pocas palabras</h2>
+<p>Son doce semanas, con ocho a diez horas cada una. Cada semana termina con algo que se puede jugar. Si te atrasas, recorta contenido, no calidad. Y anota las ideas nuevas para la segunda versión.</p>
+<p>Un calendario pensado para <strong>unas 8 a 10 horas por semana</strong>. Si tienes menos tiempo, alarga las semanas,
+pero <strong>no recortes los entregables</strong>: cada semana termina con algo que se puede jugar.</p>
+<table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Capítulos</th>
+<th>Meta de la semana</th>
+<th>Entregable jugable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>01, 02</td>
+<td>Instalar herramientas y escribir el diseño</td>
+<td>Proyecto vacío en Git y documento de diseño</td>
+</tr>
+<tr>
+<td>2</td>
+<td>03, 04</td>
+<td>Proyecto configurado; el jugador camina</td>
+<td>Un cuadrado que se mueve en 8 direcciones</td>
+</tr>
+<tr>
+<td>3</td>
+<td>04</td>
+<td>Animaciones y espada</td>
+<td>El héroe camina, mira y ataca</td>
+</tr>
+<tr>
+<td>4</td>
+<td>05</td>
+<td>Primer mapa y cámara</td>
+<td>Un pueblo recorrible con colisiones</td>
+</tr>
+<tr>
+<td>5</td>
+<td>06</td>
+<td>Vida y primer enemigo</td>
+<td>Un limo que persigue y muere en 2 golpes</td>
+</tr>
+<tr>
+<td>6</td>
+<td>06, 07</td>
+<td>Daño al jugador, objetos y puertas</td>
+<td>Recoges una llave y abres una puerta</td>
+</tr>
+<tr>
+<td>7</td>
+<td>07, 09</td>
+<td>Estado global y HUD</td>
+<td>Corazones y llaves en pantalla</td>
+</tr>
+<tr>
+<td>8</td>
+<td>08</td>
+<td>Mazmorra: salas y puzzles</td>
+<td>4 salas conectadas con un puzzle</td>
+</tr>
+<tr>
+<td>9</td>
+<td>08</td>
+<td>Jefe</td>
+<td>Pelea completa con tres fases</td>
+</tr>
+<tr>
+<td>10</td>
+<td>09, 10</td>
+<td>Diálogos, guardado y sonido</td>
+<td>Partida guardable con sonidos</td>
+</tr>
+<tr>
+<td>11</td>
+<td>10, 11</td>
+<td>Pulido y <em>game feel</em>, menú y créditos</td>
+<td>Juego completo de principio a fin</td>
+</tr>
+<tr>
+<td>12</td>
+<td>11, 12</td>
+<td>Pruebas con personas, exportar y publicar</td>
+<td>Juego en itch.io</td>
+</tr>
+</tbody>
+</table>
+<h2>Cómo medir si vas bien</h2>
+<p>Al final de cada semana pregúntate:</p>
+<ol>
+<li>¿Puedo <strong>jugar</strong> lo nuevo, no solo verlo en el editor?</li>
+<li>¿Hice <strong>commit</strong> con un mensaje claro?</li>
+<li>¿Qué es lo <strong>más aburrido</strong> del juego hoy? Arregla eso primero.</li>
+</ol>
+<h2>Si te atrasas</h2>
+<ul>
+<li><strong>Recorta contenido, no calidad:</strong> un enemigo menos, una sala menos.</li>
+<li>Congela las ideas nuevas. Anótalas en un archivo <code>IDEAS.md</code> para una segunda versión.</li>
+<li>Si dos semanas seguidas no hay entregable, reduce el alcance a la mitad.</li>
+</ul>
+<h2>Ideas para después del juego base</h2>
+<ul>
+<li>Segundo mapa y segunda mazmorra con otra herramienta.</li>
+<li>Tienda con monedas y mejoras.</li>
+<li>Mini-mapa y mapa del mundo.</li>
+<li>Modo de <em>speedrun</em> con cronómetro.</li>
+<li>Traducción a otros idiomas con el sistema de traducción de Godot.</li>
+<li>Soporte de mando y opciones de accesibilidad (colores, tamaño de texto, daño reducido).</li>
+</ul>
+<h2>Ejercicios finales</h2>
+<ol>
+<li>Haz que un amigo juegue <strong>sin darle instrucciones</strong> y apunta cada vez que dude.</li>
+<li>Reduce el tiempo de carga entre zonas a menos de un segundo.</li>
+<li>Escribe un <code>CREDITOS.md</code> completo.</li>
+<li>Publica un registro de cambios con la versión 1.0.</li>
+</ol>
+<p><strong>Anterior:</strong> <a href="#12-licencias-y-arte-propio">12 · Licencias y arte propio</a> · <strong>Siguiente:</strong> <a href="#14-glosario-y-recursos">14 · Glosario y recursos</a></p></section>
+<section id="14-glosario-y-recursos" hidden><h1>14 · Glosario y recursos</h1>
+<h2>Glosario</h2>
+<table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Autoload</strong></td>
+<td>Script o escena de Godot que se carga al inicio y existe siempre (estado global, audio)</td>
+</tr>
+<tr>
+<td><strong>Bucle de juego</strong></td>
+<td>Ciclo que repite entrada → actualización → colisiones → dibujo</td>
+</tr>
+<tr>
+<td><strong>Bucle de jugabilidad</strong></td>
+<td>Lo que el jugador repite: explorar, conseguir algo, superar un obstáculo</td>
+</tr>
+<tr>
+<td><strong>Cámara</strong></td>
+<td>Define qué parte del mundo se ve</td>
+</tr>
+<tr>
+<td><strong>Capa / máscara</strong></td>
+<td>En colisiones: «en qué capa estoy» y «con cuáles choco»</td>
+</tr>
+<tr>
+<td><strong>CC0</strong></td>
+<td>Licencia que dedica una obra al dominio público</td>
+</tr>
+<tr>
+<td><strong>Delta</strong></td>
+<td>Tiempo transcurrido desde el cuadro anterior</td>
+</tr>
+<tr>
+<td><strong>Escena</strong></td>
+<td>Árbol de nodos guardado y reutilizable</td>
+</tr>
+<tr>
+<td><strong>FPS</strong></td>
+<td>Fotogramas por segundo</td>
+</tr>
+<tr>
+<td><strong>Game feel</strong></td>
+<td>Sensación táctil y visual al jugar: sonido, temblores, destellos</td>
+</tr>
+<tr>
+<td><strong>GDD</strong></td>
+<td>Documento de diseño del juego</td>
+</tr>
+<tr>
+<td><strong>Hitbox</strong></td>
+<td>Zona que hace daño</td>
+</tr>
+<tr>
+<td><strong>Hurtbox</strong></td>
+<td>Zona que recibe daño</td>
+</tr>
+<tr>
+<td><strong>HUD</strong></td>
+<td>Interfaz sobre el juego (vida, objetos)</td>
+</tr>
+<tr>
+<td><strong>MVP</strong></td>
+<td>Versión mínima que ya se puede jugar</td>
+</tr>
+<tr>
+<td><strong>Nodo</strong></td>
+<td>Unidad básica de Godot: hace una cosa</td>
+</tr>
+<tr>
+<td><strong>Pixel art</strong></td>
+<td>Arte hecho píxel por píxel con paletas pequeñas</td>
+</tr>
+<tr>
+<td><strong>Playtest</strong></td>
+<td>Observar a alguien jugar para detectar problemas</td>
+</tr>
+<tr>
+<td><strong>Recurso (<code>Resource</code>)</strong></td>
+<td>Datos guardables en archivo (<code>.tres</code>): objetos, estadísticas</td>
+</tr>
+<tr>
+<td><strong>Señal</strong></td>
+<td>Aviso que un nodo emite para que otros reaccionen</td>
+</tr>
+<tr>
+<td><strong>Sprite</strong></td>
+<td>Imagen de un personaje u objeto</td>
+</tr>
+<tr>
+<td><strong>Tile / TileMap</strong></td>
+<td>Casilla y cuadrícula de casillas para construir mapas</td>
+</tr>
+<tr>
+<td><strong>Tween</strong></td>
+<td>Animación automática de una propiedad entre dos valores</td>
+</tr>
+<tr>
+<td><strong>Y-sort</strong></td>
+<td>Ordenar el dibujo por la posición vertical para dar sensación de profundidad</td>
+</tr>
+</tbody>
+</table>
+<h2>Documentación y aprendizaje</h2>
+<ul>
+<li>Documentación oficial de Godot: <a target="_blank" rel="noopener" href="https://docs.godotengine.org">https://docs.godotengine.org</a> (disponible en español).</li>
+<li>«Tu primer juego 2D» (tutorial oficial): en la misma documentación, sección <em>Primeros pasos</em>.</li>
+<li>GDQuest (tutoriales de Godot y diseño): <a target="_blank" rel="noopener" href="https://www.gdquest.com">https://www.gdquest.com</a></li>
+<li>Game Maker's Toolkit (análisis de diseño de juegos, en YouTube).</li>
+<li><em>The Art of Game Design: A Book of Lenses</em>, de Jesse Schell.</li>
+<li><em>Game Programming Patterns</em>, de Robert Nystrom: gratis en <a target="_blank" rel="noopener" href="https://gameprogrammingpatterns.com">https://gameprogrammingpatterns.com</a>.</li>
+</ul>
+<h2>Comunidades</h2>
+<ul>
+<li>Foro y chat oficial de Godot.</li>
+<li>r/godot y r/gamedev (Reddit).</li>
+<li>Game jams en itch.io, para practicar con plazos cortos.</li>
+</ul>
+<h2>Cómo seguir</h2>
+<ol>
+<li>Termina un juego pequeño. Siempre será mejor que dos a medias.</li>
+<li>Publícalo y pide opiniones.</li>
+<li>Elige una sola mejora para la siguiente versión.</li>
+<li>Repite: así se aprende de verdad.</li>
+</ol>
+<p><strong>Anterior:</strong> <a href="#13-plan-de-12-semanas">13 · Plan de 12 semanas</a> · <strong>Volver al <a href="#inicio">índice</a></strong></p></section>
+<section id="progreso" hidden><h1>Progreso</h1>
+<p>Copia este archivo y llénalo mientras avanzas. Inicio: ____ / ____ / ______</p>
+<h2>Semanas</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox"> <strong>Semana 1</strong> — Godot instalado, proyecto en Git y mi página de diseño escrita</label></li>
+<li class="tarea"><label><input type="checkbox"> <strong>Semana 2</strong> — Proyecto configurado para pixel art · el jugador camina en 8 direcciones</label></li>
+<li class="tarea"><label><input type="checkbox"> <strong>Semana 3</strong> — El héroe mira hacia donde camina y ataca con la espada</label></li>
+<li class="tarea"><label><input type="checkbox"> <strong>Semana 4</strong> — Un pueblo recorrible con colisiones y cámara</label></li>
+<li class="tarea"><label><input type="checkbox"> <strong>Semana 5</strong> — Un limo me persigue y muere en 2 golpes</label></li>
+<li class="tarea"><label><input type="checkbox"> <strong>Semana 6</strong> — Recibo daño con retroceso · recojo una llave y abro una puerta</label></li>
+<li class="tarea"><label><input type="checkbox"> <strong>Semana 7</strong> — Estado global y corazones en pantalla</label></li>
+<li class="tarea"><label><input type="checkbox"> <strong>Semana 8</strong> — Mazmorra de 4 salas con un puzzle</label></li>
+<li class="tarea"><label><input type="checkbox"> <strong>Semana 9</strong> — Pelea de jefe con tres fases</label></li>
+<li class="tarea"><label><input type="checkbox"> <strong>Semana 10</strong> — Diálogos, guardado y sonidos</label></li>
+<li class="tarea"><label><input type="checkbox"> <strong>Semana 11</strong> — Pulido, menú y créditos · el juego se completa de principio a fin</label></li>
+<li class="tarea"><label><input type="checkbox"> <strong>Semana 12</strong> — Tres personas lo juegan sin ayuda · publicado en itch.io</label></li>
+</ul>
+<h2>Diario (una línea por sesión)</h2>
+<table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Minutos</th>
+<th>Qué hice</th>
+<th>Qué no entendí</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Mis predicciones</h2>
+<p>Anota antes de ejecutar, y después si acertaste. Es lo que más enseña.</p>
+<table>
+<thead>
+<tr>
+<th>Capítulo</th>
+<th>Qué predije</th>
+<th>Qué pasó</th>
+<th>¿Acerté?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Dudas aparcadas</h2>
+<p>Se anotan y se sigue. Se revisan cada domingo: las que se resolvieron solas se tachan.</p>
+<p>-</p>
+<h2>Ideas para la segunda versión</h2>
+<p>No se tocan hasta terminar la primera.</p>
+<p>-</p></section>
+</main>
+<script>
+(function(){
+  const secciones=[...document.querySelectorAll("main section")], enlaces=[...document.querySelectorAll("nav a")], nav=document.getElementById("nav");
+  const CLAVE="guia-aventura.";
+  function ir(){
+    const slug=(location.hash||"#inicio").slice(1), destino=secciones.find(s=>s.id===slug)||secciones[0];
+    secciones.forEach(s=>{s.hidden=s!==destino});enlaces.forEach(a=>a.classList.toggle("activo",a.dataset.slug===destino.id));
+    nav.classList.remove("abierto");window.scrollTo(0,0);document.title=(destino.querySelector("h1")?.textContent||"Guía")+" · Guía de videojuego";
+  }
+  window.addEventListener("hashchange",ir);ir();
+  document.getElementById("menu").onclick=()=>nav.classList.toggle("abierto");
+  // casillas de comprobación: se recuerdan en este navegador y marcan el capítulo como hecho
+  secciones.forEach(s=>{
+    const casillas=[...s.querySelectorAll("li.tarea input")];
+    const marca=()=>{const a=enlaces.find(x=>x.dataset.slug===s.id);if(a)a.classList.toggle("hecho",casillas.length>0&&casillas.every(c=>c.checked))};
+    casillas.forEach((c,i)=>{const k=CLAVE+s.id+"."+i;c.checked=localStorage.getItem(k)==="1";c.addEventListener("change",()=>{localStorage.setItem(k,c.checked?"1":"0");marca()})});
+    marca();
+  });
+  // velocidad de la narración (se recuerda)
+  document.querySelectorAll(".audio").forEach(b=>{
+    const au=b.querySelector("audio"), sel=b.querySelector(".vel");sel.value=localStorage.getItem(CLAVE+"vel")||"1";
+    const poner=()=>{au.playbackRate=parseFloat(sel.value)};poner();au.addEventListener("play",poner);
+    sel.onchange=()=>{localStorage.setItem(CLAVE+"vel",sel.value);poner()};
+  });
+})();
+</script></body></html>

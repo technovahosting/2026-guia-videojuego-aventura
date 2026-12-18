@@ -1,0 +1,3 @@
+markdown
+# solo para grabar la narración (generar_audio.py):
+edge-tts

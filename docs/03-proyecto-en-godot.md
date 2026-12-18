@@ -1,5 +1,9 @@
 # 03 · El proyecto en Godot
 
+## En pocas palabras
+
+Un juego en Godot es un árbol de nodos. Cada nodo hace una sola cosa. Un conjunto de nodos guardado es una escena, y la puedes reutilizar. Configura la resolución interna en trescientos veinte por ciento ochenta, y el filtro Nearest, para que los píxeles se vean nítidos. Y ponle nombre a las capas de colisión desde el principio.
+
 ## 1. Estructura de carpetas
 
 Una estructura ordenada desde el día uno evita el caos. Propuesta:
@@ -100,6 +104,26 @@ func _unhandled_input(event: InputEvent) -> void:
 ```
 
 Pulsa **F5**: verás «El juego arrancó» en la consola de salida, y con `Esc` se cierra.
+
+## Predice antes de ejecutar
+
+Escribe tu respuesta en [progreso.md](../progreso.md) **antes** de abrir la solución. Luego ejecuta y compara.
+
+**1.** Quitas el filtro `Nearest` y ejecutas el juego. ¿Cómo se ve el héroe?
+
+<details><summary>Ver respuesta</summary>
+
+Con bordes borrosos: Godot suaviza los píxeles al escalar. Con `Nearest` se ven cuadrados y nítidos.
+
+</details>
+
+**2.** Dejas el modo de escala en `integer` y estiras la ventana a 1000 × 700. ¿Qué ves?
+
+<details><summary>Ver respuesta</summary>
+
+El juego se dibuja a ×3 (960 × 540) y sobran barras negras. `integer` solo escala por números enteros, para que ningún píxel quede más grande que otro.
+
+</details>
 
 ## Errores comunes
 

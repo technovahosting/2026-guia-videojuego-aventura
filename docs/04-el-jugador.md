@@ -1,5 +1,9 @@
 # 04 · El jugador
 
+## En pocas palabras
+
+El jugador es un CharacterBody dos D. Defines acciones de entrada, no teclas. Con Input get vector obtienes la dirección ya normalizada, así que en diagonal no va más rápido. Move and slide mueve el cuerpo y lo hace resbalar en las paredes. La espada es una zona que se enciende unos instantes delante del jugador.
+
 ## 1. Acciones de entrada
 
 Nunca leas «la tecla W» en el código: define **acciones** y mapea las teclas aparte. Así el mismo código
@@ -141,6 +145,26 @@ Mientras `atacando` es verdadero puedes bloquear el movimiento (`if atacando: re
 
 > Nota: cambiar `disabled` en una forma de colisión durante una señal de física debe hacerse con
 > `set_deferred("disabled", true)`. Aquí lo hacemos tras un `await`, fuera de la señal, y es seguro.
+
+## Predice antes de ejecutar
+
+Escribe tu respuesta en [progreso.md](../progreso.md) **antes** de abrir la solución. Luego ejecuta y compara.
+
+**1.** Programas el movimiento con cuatro `if Input.is_action_pressed(...)` que suman 90 a `velocity`. Vas en diagonal. ¿Cuánto más rápido vas?
+
+<details><summary>Ver respuesta</summary>
+
+Un 41 % más rápido (√2 ≈ 1,41): sumas 90 en x y 90 en y, y la longitud de ese vector es 127. `Input.get_vector` ya normaliza la dirección y evita el problema.
+
+</details>
+
+**2.** Haces la forma de colisión del tamaño del sprite completo. ¿Qué pasa al pasar detrás de un árbol?
+
+<details><summary>Ver respuesta</summary>
+
+No puedes pasar «por detrás»: la cabeza choca con el tronco. Con la colisión solo en los pies, el árbol se dibuja por encima de tu cabeza y se siente natural.
+
+</details>
 
 ## Errores comunes
 

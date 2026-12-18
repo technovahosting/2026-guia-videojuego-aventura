@@ -1,0 +1,77 @@
+{
+ "antes-de-empezar": {
+  "huella": "7e80c780e7c4",
+  "voz": "es-MX-DaliaNeural",
+  "caracteres": 324
+ },
+ "00-introduccion": {
+  "huella": "c8de5b2df645",
+  "voz": "es-MX-DaliaNeural",
+  "caracteres": 330
+ },
+ "01-herramientas": {
+  "huella": "48f6a3702065",
+  "voz": "es-MX-DaliaNeural",
+  "caracteres": 435
+ },
+ "02-diseno-y-alcance": {
+  "huella": "a345ba79db8a",
+  "voz": "es-MX-DaliaNeural",
+  "caracteres": 455
+ },
+ "03-proyecto-en-godot": {
+  "huella": "8b97376eb58c",
+  "voz": "es-MX-DaliaNeural",
+  "caracteres": 330
+ },
+ "04-el-jugador": {
+  "huella": "dc14ee6992e0",
+  "voz": "es-MX-DaliaNeural",
+  "caracteres": 314
+ },
+ "05-el-mundo": {
+  "huella": "e8b5318638e0",
+  "voz": "es-MX-DaliaNeural",
+  "caracteres": 283
+ },
+ "06-combate-y-enemigos": {
+  "huella": "5c0dc54a2d1e",
+  "voz": "es-MX-DaliaNeural",
+  "caracteres": 290
+ },
+ "07-objetos-e-inventario": {
+  "huella": "a23444cff8a5",
+  "voz": "es-MX-DaliaNeural",
+  "caracteres": 274
+ },
+ "08-mazmorras-y-jefes": {
+  "huella": "f3616c8857f0",
+  "voz": "es-MX-DaliaNeural",
+  "caracteres": 418
+ },
+ "09-interfaz-dialogos-y-guardado": {
+  "huella": "b6805ee429b7",
+  "voz": "es-MX-DaliaNeural",
+  "caracteres": 245
+ },
+ "10-sonido-y-game-feel": {
+  "huella": "7848e301ea69",
+  "voz": "es-MX-DaliaNeural",
+  "caracteres": 442
+ },
+ "11-exportar-y-publicar": {
+  "huella": "f4fafc8f38c1",
+  "voz": "es-MX-DaliaNeural",
+  "caracteres": 295
+ },
+ "12-licencias-y-arte-propio": {
+  "huella": "6e55964a38b4",
+  "voz": "es-MX-DaliaNeural",
+  "caracteres": 492
+ },
+ "13-plan-de-12-semanas": {
+  "huella": "435e9e9f6a9a",
+  "voz": "es-MX-DaliaNeural",
+  "caracteres": 1425
+ }
+}

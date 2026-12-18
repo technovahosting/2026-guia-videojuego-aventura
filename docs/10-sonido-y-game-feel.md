@@ -1,5 +1,9 @@
 # 10 · Sonido y «game feel»
 
+## En pocas palabras
+
+El game feel es lo que hace que golpear se sienta bien. Un sonido corto, un destello blanco, un retroceso y un temblor de dos o tres píxeles. Una pausa de impacto de menos de una décima de segundo da peso al golpe. Usa pocos efectos, pero en todos los eventos importantes.
+
 El *game feel* («sensación de juego») es lo que hace que golpear un limo se sienta bien. Con muy poco código se
 transforma un prototipo plano en algo que da gusto jugar.
 
@@ -113,6 +117,26 @@ func pausa_de_impacto(segundos := 0.06) -> void:
 | Recoger | Brillo breve | Recoger | El objeto sube y desaparece |
 | Abrir cofre | Tapa se abre | Abrir | Pausa de un segundo y mostrar objeto |
 | Derrotar jefe | Explosión de partículas | Fanfarria | Temblor largo |
+
+## Predice antes de ejecutar
+
+Escribe tu respuesta en [progreso.md](../progreso.md) **antes** de abrir la solución. Luego ejecuta y compara.
+
+**1.** En la pausa de impacto, el temporizador no ignora `time_scale` y lo dejas en 0,06 s con `Engine.time_scale = 0.05`. ¿Cuánto dura la pausa?
+
+<details><summary>Ver respuesta</summary>
+
+Más de un segundo (0,06 ÷ 0,05 = 1,2 s). Por eso `create_timer` lleva el cuarto argumento en `true`: cuenta en tiempo real.
+
+</details>
+
+**2.** Subes el temblor de cámara a 12 píxeles para todos los golpes. ¿Qué pasa con el jefe?
+
+<details><summary>Ver respuesta</summary>
+
+Ya no hay diferencia: si todo tiembla mucho, nada se siente especial. Reserva lo fuerte para eventos grandes.
+
+</details>
 
 ## Errores comunes
 

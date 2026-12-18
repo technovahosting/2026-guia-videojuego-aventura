@@ -11,6 +11,8 @@ abrir puertas, resolver puzzles y vencer a un jefe.
 > Las mecánicas (moverse, golpear, abrir puertas) son ideas de juego de uso libre; lo que sí está protegido es
 > el arte, la música, los nombres y los personajes concretos. Ver [12 · Licencias y arte propio](docs/12-licencias-y-arte-propio.md).
 
+**Versión web, con audio y casillas de progreso:** <https://technovahosting.github.io/2026-guia-videojuego-aventura/>
+
 ## ¿Para quién es?
 
 Para alguien que sabe programar un poco (variables, funciones, condicionales) y quiere hacer su primer juego
@@ -32,6 +34,7 @@ conseguir recursos libres.
 
 | Capítulo | Qué aprenderás |
 |---|---|
+| [Antes de empezar](docs/antes-de-empezar.md) | Por qué casi nadie termina su primer juego y las tres reglas de esta guía |
 | [00 · Introducción](docs/00-introduccion.md) | Qué hace a un juego de este género y cómo se ve por dentro |
 | [01 · Herramientas](docs/01-herramientas.md) | Instalar y configurar todo, paso a paso |
 | [02 · Diseño y alcance](docs/02-diseno-y-alcance.md) | Documento de diseño, bucle principal y cómo no ahogarte en el proyecto |
@@ -47,6 +50,7 @@ conseguir recursos libres.
 | [12 · Licencias y arte propio](docs/12-licencias-y-arte-propio.md) | Qué puedes usar, qué evitar y de dónde sacar recursos libres |
 | [13 · Plan de 12 semanas](docs/13-plan-de-12-semanas.md) | Un calendario realista con metas semanales |
 | [14 · Glosario y recursos](docs/14-glosario-y-recursos.md) | Vocabulario y lugares para seguir aprendiendo |
+| [progreso.md](progreso.md) | Lista para marcar, diario de sesiones y tabla de predicciones |
 
 ## Arte incluido (CC0)
 
@@ -57,12 +61,31 @@ héroe, limo (enemigo), corazón, llave, cofre, espada y cinco tiles (pasto, agu
 dos hojas: `hoja_objetos.png` y `tileset.png`. Están dedicados al dominio público (**CC0**): úsalos, modifícalos
 y publícalos, incluso en juegos comerciales, sin pedir permiso.
 
-## Cómo usar esta guía
+## Las tres reglas
 
-1. Lee los capítulos en orden; cada uno termina con un **reto** y una **lista de comprobación**.
-2. Escribe el código tú mismo en lugar de copiarlo: se aprende más y descubres los errores.
-3. Haz *commit* en Git al terminar cada capítulo. Si algo se rompe, vuelves atrás.
-4. Cuando algo no funcione, mira la sección «Errores comunes» del capítulo.
+1. **Primero lo jugable, después lo bonito.** Cada capítulo termina con algo que ejecutas.
+2. **Predecir antes de ejecutar.** Cada capítulo trae un bloque «Predice antes de ejecutar»: escribes qué crees que pasará, ejecutas y comparas.
+3. **Poco y diario.** Treinta minutos, seis días, valen más que tres horas el domingo.
+
+## Cómo usar cada capítulo
+
+1. Escucha (un minuto) o lee **«En pocas palabras»**, al inicio del capítulo.
+2. Haz lo que dice, **escribiendo tú el código**.
+3. Resuelve «Predice antes de ejecutar» antes de abrir las respuestas.
+4. Haz el reto, marca la lista de comprobación y haz un *commit*.
+5. Anota en [progreso.md](progreso.md) qué hiciste y qué no entendiste.
+
+Los textos y el método siguen el de la ruta de [computación cuántica](https://github.com/technovahosting/2026-claude-computacioncuantica) del mismo autor.
+
+## Regenerar la página y el audio
+
+```
+pip install -r requirements.txt
+python generar_html.py      # después de cambiar cualquier .md
+python generar_audio.py     # si cambió algún «En pocas palabras»: regraba solo lo nuevo y regenera index.html
+```
+
+La voz es `es-MX-DaliaNeural` (edge-tts). Para grabar, el servicio recibe el texto de «En pocas palabras», que es público.
 
 ## Licencias
 

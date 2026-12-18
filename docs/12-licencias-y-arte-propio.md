@@ -1,5 +1,9 @@
 # 12 · Licencias y arte propio
 
+## En pocas palabras
+
+Las ideas y las mecánicas de juego son libres. Los personajes, nombres, gráficos y música de una franquicia no lo son. Inspírate en el género, pero crea tu propio mundo. Anota cada recurso externo con su autor y su licencia. Y todo el arte de este repositorio puedes usarlo, porque es dominio público.
+
 > Esta sección es una guía práctica, **no asesoría legal**. Si vas a vender tu juego o tienes dudas sobre un
 > caso concreto, consulta con un profesional de propiedad intelectual de tu país.
 

@@ -1,5 +1,9 @@
 # 07 · Objetos e inventario
 
+## En pocas palabras
+
+Algunas cosas deben sobrevivir al cambio de escena: las llaves, los corazones, los cofres abiertos. Las guardas en un autoload llamado Estado. Cada objeto tiene un identificador único, para que no reaparezca al volver. Y el Estado avisa con señales, sin conocer a nadie más.
+
 ## 1. El estado global del juego (autoload)
 
 Algunas cosas deben **sobrevivir al cambio de escena**: cuántas llaves tienes, qué cofres abriste, cuántos
@@ -175,6 +179,26 @@ Piensa en el mundo como una tabla:
 | Jefe final | Las tres gemas |
 
 Tu trabajo como diseñador es ordenar esa tabla para que el jugador siempre tenga algo nuevo que probar.
+
+## Predice antes de ejecutar
+
+Escribe tu respuesta en [progreso.md](../progreso.md) **antes** de abrir la solución. Luego ejecuta y compara.
+
+**1.** Recoges una llave, sales de la zona y vuelves. ¿Reaparece si no guardas su `id` en `Estado.abiertos`?
+
+<details><summary>Ver respuesta</summary>
+
+Sí: al recargar la escena se crea de nuevo. Con el `id` guardado, `_ready` comprueba que ya se recogió y se borra.
+
+</details>
+
+**2.** Dos cofres distintos tienen el mismo `id`. ¿Qué pasa al abrir el primero?
+
+<details><summary>Ver respuesta</summary>
+
+El segundo también aparece como abierto y su contenido se pierde. Los `id` deben ser únicos en todo el juego.
+
+</details>
 
 ## Errores comunes
 

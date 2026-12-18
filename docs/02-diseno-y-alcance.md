@@ -1,5 +1,9 @@
 # 02 · Diseño y alcance
 
+## En pocas palabras
+
+Antes de abrir el editor, escribe tu juego en una hoja. Una frase, el ciclo que el jugador repite, y cuatro reglas: moverse, atacar, recibir daño e interactuar. Luego divide todo en imprescindible, deseable y si sobra tiempo. Calcula el triple del tiempo que crees necesitar, y recorta la lista a la mitad.
+
 Antes de abrir el editor, escribe en una hoja qué juego vas a hacer. Esa hoja se llama **documento de diseño**
 (GDD) y puede ocupar una sola página.
 

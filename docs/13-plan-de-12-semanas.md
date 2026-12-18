@@ -1,5 +1,9 @@
 # 13 · Plan de 12 semanas
 
+## En pocas palabras
+
+Son doce semanas, con ocho a diez horas cada una. Cada semana termina con algo que se puede jugar. Si te atrasas, recorta contenido, no calidad. Y anota las ideas nuevas para la segunda versión.
+
 Un calendario pensado para **unas 8 a 10 horas por semana**. Si tienes menos tiempo, alarga las semanas,
 pero **no recortes los entregables**: cada semana termina con algo que se puede jugar.
 

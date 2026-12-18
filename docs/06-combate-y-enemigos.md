@@ -1,5 +1,9 @@
 # 06 · Combate y enemigos
 
+## En pocas palabras
+
+Separa dos ideas. El hitbox hace daño. El hurtbox lo recibe. Las capas de colisión deciden quién golpea a quién. La vida es una pieza pequeña que pegas a cualquier cosa. Y un enemigo siempre está en un solo estado: patrullar, perseguir, golpeado o muerto. Un buen enemigo se puede aprender.
+
 ## 1. Hitbox y Hurtbox
 
 Para que el combate sea claro, separa dos ideas:
@@ -101,6 +105,11 @@ func _invencibilidad(segundos: float) -> void:
 	await get_tree().create_timer(segundos).timeout
 	invencible = false
 	$Sprite.modulate.a = 1.0
+	# area_entered solo avisa al entrar: si sigues tocando algo que daña, hay que revisarlo aquí
+	for area in $Hurtbox.get_overlapping_areas():
+		if area is Hitbox:
+			_al_ser_golpeado(area)
+			break
 
 func _physics_process(delta: float) -> void:
 	var direccion_entrada := Input.get_vector("izquierda", "derecha", "arriba", "abajo")
@@ -201,10 +210,31 @@ Un buen enemigo **se puede aprender**. Reglas útiles:
 | Castigo justo | Pierdes un corazón, no tres |
 | Variedad con parámetros | Mismo script con otra velocidad, vida y sprite |
 
+## Predice antes de ejecutar
+
+Escribe tu respuesta en [progreso.md](../progreso.md) **antes** de abrir la solución. Luego ejecuta y compara.
+
+**1.** Con el código de este capítulo, te quedas pegado a un limo. Cuando termina tu segundo de invencibilidad, ¿te vuelve a dañar?
+
+<details><summary>Ver respuesta</summary>
+
+No. `area_entered` solo se emite **al entrar** en la zona, no mientras sigues dentro. Para dañar a quien se queda pegado, al terminar la invencibilidad hay que revisar `get_overlapping_areas()`. El código del capítulo ya lo hace en `_invencibilidad`.
+
+</details>
+
+**2.** Pones en la máscara de la espada la capa `hurtbox_jugador`. ¿Qué ocurre?
+
+<details><summary>Ver respuesta</summary>
+
+Te golpeas a ti mismo. Por eso conviene dar a cada capa un nombre y revisar la tabla del capítulo 03.
+
+</details>
+
 ## Errores comunes
 
 - **El jugador se hace daño a sí mismo:** la máscara de la espada incluye `hurtbox_jugador`.
-- **Un golpe hace daño varias veces:** falta la invencibilidad, o la espada sigue activa.
+- **Un enemigo te quita todos los corazones de golpe:** falta la invencibilidad.
+- **Un enemigo no te vuelve a dañar si sigues tocándolo:** `area_entered` solo se emite al entrar; revisa `get_overlapping_areas()` al terminar la invencibilidad.
 - **`Cannot call ... deferred`:** al activar/desactivar áreas desde dentro de una señal de física usa `set_deferred("monitoring", false)`.
 - **El enemigo se queda quieto:** el jugador no está en el grupo `jugador`.
 

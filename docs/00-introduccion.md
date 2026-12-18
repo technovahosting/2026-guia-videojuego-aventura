@@ -1,5 +1,9 @@
 # 00 · Introducción
 
+## En pocas palabras
+
+Un juego de aventura es un mapa con candados y llaves. Caminas, peleas y abres puertas. Por dentro, todo juego repite un ciclo muchas veces por segundo: lee lo que haces, actualiza el mundo, revisa los choques y dibuja. Godot hace ese ciclo por ti. Tú escribes pequeñas piezas de lógica. En esta guía haces poco, pero lo terminas.
+
 ## ¿Qué es un juego de aventura y acción visto desde arriba?
 
 Es un juego 2D donde la cámara mira al mundo desde arriba (con un ligero ángulo, pero sin perspectiva real).

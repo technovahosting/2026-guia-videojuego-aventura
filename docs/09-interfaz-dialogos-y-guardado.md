@@ -1,5 +1,9 @@
 # 09 · Interfaz, diálogos y guardado
 
+## En pocas palabras
+
+La interfaz solo escucha. Los corazones se actualizan cuando el Estado emite una señal. Un diálogo muestra el texto letra por letra y avanza con un botón. Para guardar, escribes un archivo JSON en user, nunca en res. Y guardas en puntos seguros.
+
 ## 1. El HUD de corazones
 
 El HUD (*heads-up display*) vive en un `CanvasLayer` para que no se mueva con la cámara.
@@ -153,6 +157,26 @@ Buenas prácticas del guardado:
 - Guarda en **puntos seguros** (al entrar en una zona, al usar una cama o estatua), no en cualquier momento.
 - Escribe en `user://`, nunca en `res://` (es de solo lectura en el juego exportado).
 - Prueba cargar una partida guardada **en una versión nueva** del juego.
+
+## Predice antes de ejecutar
+
+Escribe tu respuesta en [progreso.md](../progreso.md) **antes** de abrir la solución. Luego ejecuta y compara.
+
+**1.** Pones los corazones dentro de `Main`, sin `CanvasLayer`. ¿Qué pasa cuando la cámara se mueve?
+
+<details><summary>Ver respuesta</summary>
+
+Los corazones se quedan en el mundo y salen de la pantalla, porque no pertenecen a una capa de interfaz.
+
+</details>
+
+**2.** Guardas la partida en `res://` y exportas el juego. ¿Qué pasa?
+
+<details><summary>Ver respuesta</summary>
+
+No se puede guardar: en el juego exportado `res://` es de solo lectura. Usa `user://`.
+
+</details>
 
 ## Errores comunes
 

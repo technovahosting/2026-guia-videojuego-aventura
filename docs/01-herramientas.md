@@ -1,5 +1,9 @@
 # 01 · Herramientas
 
+## En pocas palabras
+
+Todo lo que usas es gratis. El motor es Godot cuatro, en su versión cuatro punto tres o más nueva. Dibujas píxeles con Pixelorama o LibreSprite. Los efectos de sonido salen de jsfxr. Y guardas tu avance con Git. Haz un commit pequeño cada vez que algo funcione.
+
 Todo lo que usaremos es gratuito. Si ya tienes preferencias, puedes sustituir cualquier herramienta menos el
 motor: los capítulos siguientes están escritos para **Godot 4**.
 
